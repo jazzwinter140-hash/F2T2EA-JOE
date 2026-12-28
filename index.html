@@ -1,1 +1,849 @@
-f2t2ea.html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1419" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>F2T2EA 擊殺鏈戰術追蹤</title>
+  <!-- 內嵌 PWA Manifest 與 SVG 戰術準心圖示 -->
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Cline%2520x1%3D%2750%27%2520y1%3D%2710%27%2520x2%3D%2750%27%2520y2%3D%2732%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2F%253E%253Cline%2520x1%3D%2750%27%2520y1%3D%2768%27%2520x2%3D%2750%27%2520y2%3D%2790%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2F%253E%253Cline%2520x1%3D%2710%27%2520y1%3D%2750%27%2520x2%3D%2732%27%2520y2%3D%2750%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2F%253E%253Cline%2520x1%3D%2768%27%2520y1%3D%2750%27%2520x2%3D%2790%27%2520y2%3D%2750%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%275%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #182028;
+      --surface-2: #212b36;
+      --border: #303d4c;
+      --text: #e6edf3;
+      --muted: #8b9bb0;
+      --accent: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #38bdf8;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 20, 25, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 16px;
+    }
+    .brand span.dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .header-actions { display: flex; gap: 6px; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.97); }
+    button.primary { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    button.warning { background: var(--warning); color: #1c1917; border-color: var(--warning); }
+    button.danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+    button.info { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
+    button.sm { padding: 5px 10px; font-size: 12px; }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+
+    /* 統計儀表板 */
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .stats-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--muted); margin-bottom: 8px;
+    }
+    .stats-total { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .ammo-breakdown { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ammo-chip {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 10px; font-size: 12px; color: var(--text);
+    }
+
+    /* 目標卡片 */
+    .target-list { display: flex; flex-direction: column; gap: 12px; }
+    .target-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .target-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--stage-color, var(--info));
+    }
+    .card-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .callsign { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .badge-stage { background: var(--stage-color, var(--info)); color: #0b0f14; border: none; }
+    .badge-high { background: rgba(239,68,68,0.2); color: #fca5a5; border-color: #ef4444; }
+    .badge-med { background: rgba(245,158,11,0.2); color: #fcd34d; border-color: #f59e0b; }
+    .badge-low { background: rgba(34,197,94,0.2); color: #86efac; border-color: #22c55e; }
+
+    .meta-row {
+      display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: var(--muted);
+      margin-bottom: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .meta-row strong { color: var(--text); font-family: inherit; }
+
+    .fscc-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .fscc-box .title { color: var(--warning); font-weight: 700; margin-bottom: 2px; }
+
+    .media-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
+    }
+    .media-thumb {
+      width: 68px; height: 68px; border-radius: 8px; object-fit: cover;
+      border: 1px solid var(--border); flex-shrink: 0; cursor: pointer;
+      background: #000;
+    }
+    .media-video-badge {
+      width: 68px; height: 68px; border-radius: 8px; border: 1px solid var(--info);
+      background: rgba(56, 189, 248, 0.12); color: #7dd3fc; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 11px; cursor: pointer;
+    }
+
+    /* 進度條 */
+    .stage-bar {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-bottom: 10px;
+    }
+    .stage-step {
+      text-align: center; font-size: 10px; padding: 4px 0; border-radius: 4px;
+      background: var(--surface-2); color: var(--muted); font-weight: 700;
+    }
+    .stage-step.done { background: rgba(34, 197, 94, 0.25); color: #86efac; }
+    .stage-step.active { background: var(--stage-color, var(--info)); color: #0b0f14; }
+
+    .timeline {
+      font-size: 11px; color: var(--muted); background: var(--bg);
+      border-radius: 8px; padding: 8px 10px; margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      max-height: 110px; overflow-y: auto;
+    }
+    .timeline-row { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .timeline-row:last-child { border-bottom: none; }
+
+    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card-actions button.grow { flex: 1; min-width: 110px; }
+
+    /* Modal 彈窗 */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; width: 100%; max-width: 500px;
+      max-height: 90vh; overflow-y: auto; padding: 16px;
+    }
+    .modal h2 { margin: 0 0 12px; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 10px; font-size: 14px; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* 懸浮新增按鈕 */
+    .fab {
+      position: fixed; right: 18px; bottom: 20px; z-index: 30;
+      background: var(--accent); color: #052e16; border: none;
+      border-radius: 999px; padding: 14px 20px; font-size: 15px; font-weight: 800;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+    }
+    .empty-state {
+      text-align: center; padding: 40px 20px; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: #111827; color: var(--accent); border: 1px solid var(--accent);
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      z-index: 100; display: none;
+    }
+    .media-preview-box img, .media-preview-box video {
+      width: 100%; max-height: 70vh; border-radius: 8px; background: #000;
+    }
+    .note-hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand"><span class="dot"></span> F2T2EA 擊殺鏈</div>
+    <div class="header-actions">
+      <button class="sm info" onclick="loadSampleData()">範例資料</button>
+      <button class="sm" onclick="exportAAR()">複製戰報</button>
+      <button class="sm" onclick="exportJSON()">JSON</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- 彈藥消耗統計儀表板 -->
+    <div class="stats-card">
+      <div class="stats-header">
+        <span>總彈藥消耗統計（火協已指派 / 已接戰）</span>
+        <span class="stats-total" id="totalAmmoCount">0 發</span>
+      </div>
+      <div class="ammo-breakdown" id="ammoBreakdown">
+        <span class="ammo-chip">尚無彈藥消耗紀錄</span>
+      </div>
+    </div>
+
+    <!-- 目標清單 -->
+    <div class="target-list" id="targetList"></div>
+  </div>
+
+  <button class="fab" onclick="openTargetModal()">＋ 新增目標</button>
+
+  <!-- 新增 / 編輯目標 Modal -->
+  <div class="modal-backdrop" id="targetModal">
+    <div class="modal">
+      <h2>
+        <span id="targetModalTitle">新增目標</span>
+        <button class="sm" onclick="closeModal('targetModal')">✕</button>
+      </h2>
+      <input type="hidden" id="editTargetId" />
+      <div class="row-2">
+        <div class="form-group">
+          <label>目標代號 / 編號 *</label>
+          <input type="text" id="tCallsign" placeholder="例：TGT-01 / 敵裝甲連" />
+        </div>
+        <div class="form-group">
+          <label>優先級</label>
+          <select id="tPriority">
+            <option value="高">高（High）</option>
+            <option value="中" selected>中（Medium）</option>
+            <option value="低">低（Low）</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>敵軍裝備分類</label>
+          <select id="tEquipment">
+            <option value="主戰車 (MBT)">主戰車 (MBT)</option>
+            <option value="裝甲車 / 步兵戰車">裝甲車 / 步兵戰車</option>
+            <option value="火砲 / 火箭砲">火砲 / 火箭砲</option>
+            <option value="防空系統">防空系統</option>
+            <option value="指揮 / 雷達車">指揮 / 雷達車</option>
+            <option value="人員 / 陣地">人員 / 陣地</option>
+            <option value="後勤 / 彈藥車">後勤 / 彈藥車</option>
+            <option value="其他目標">其他目標</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>座標 (MGRS / 經緯度)</label>
+          <input type="text" id="tCoords" placeholder="例：51R UL 1234 5678" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>偵獲來源 / 備註</label>
+        <input type="text" id="tNotes" placeholder="例：UAV 偵照、觀測所回報" />
+      </div>
+      <div class="form-group">
+        <label>上傳目標照片或短影片（供火協判定）</label>
+        <input type="file" id="tMediaInput" accept="image/*,video/*" multiple onchange="handleMediaUpload(event)" />
+        <div class="note-hint">照片會自動壓縮存入本機；短影片供當次開啟期間即時預覽播放。</div>
+        <div class="media-strip" id="modalMediaPreview" style="margin-top:8px;"></div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="primary" style="flex:1;" onclick="saveTarget()">儲存目標</button>
+        <button onclick="closeModal('targetModal')">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 火協 (FSCC) 打擊手段選定 Modal -->
+  <div class="modal-backdrop" id="fsccModal">
+    <div class="modal">
+      <h2>
+        <span style="color:var(--warning);">火協 (FSCC) 打擊手段選定</span>
+        <button class="sm" onclick="closeModal('fsccModal')">✕</button>
+      </h2>
+      <input type="hidden" id="fsccTargetId" />
+      <div id="fsccTargetInfo" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></div>
+      <!-- 前線回傳影像預覽 -->
+      <div id="fsccMediaArea" style="margin-bottom:12px;"></div>
+
+      <div class="form-group">
+        <label>打擊武器系統</label>
+        <select id="fsccWeapon" onchange="toggleCustomWeapon()">
+          <option value="">-- 請選擇武器系統 --</option>
+          <option value="155mm 榴彈砲 (HE)">155mm 榴彈砲 (HE)</option>
+          <option value="120mm 迫擊砲">120mm 迫擊砲</option>
+          <option value="HIMARS (GMLRS)">HIMARS (GMLRS)</option>
+          <option value="FPV / 自殺式無人機">FPV / 自殺式無人機</option>
+          <option value="反戰車飛彈 (Javelin/TOW)">反戰車飛彈 (Javelin/TOW)</option>
+          <option value="精準導引炸彈 (JDAM)">精準導引炸彈 (JDAM)</option>
+          <option value="custom">自行輸入...</option>
+        </select>
+        <input type="text" id="fsccCustomWeapon" placeholder="請輸入自訂武器名稱或彈藥型號" style="display:none; margin-top:8px;" />
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>彈藥消耗發數</label>
+          <input type="number" id="fsccAmmo" min="0" value="1" />
+        </div>
+        <div class="form-group">
+          <label>射擊方式</label>
+          <select id="fsccMethod">
+            <option value="效應射擊 (FFE)">效應射擊 (FFE)</option>
+            <option value="時間目標 (TOT)">時間目標 (TOT)</option>
+            <option value="單發精準打擊">單發精準打擊</option>
+            <option value="試射修正">試射修正</option>
+            <option value="飽和壓制射擊">飽和壓制射擊</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>火力管制備註（陣地 / 空域 / 射手）</label>
+        <input type="text" id="fsccNotes" placeholder="例：砲一連執行、空域已淨空" />
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="warning" style="flex:1;" onclick="saveFscc()">確認指派打擊</button>
+        <button onclick="closeModal('fsccModal')">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 媒體放大檢視 Modal -->
+  <div class="modal-backdrop" id="mediaModal" onclick="closeModal('mediaModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2>
+        <span id="mediaModalTitle">目標影像預覽</span>
+        <button class="sm" onclick="closeModal('mediaModal')">✕</button>
+      </h2>
+      <div class="media-preview-box" id="mediaPreviewContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製</div>
+
+  <script>
+    const STAGES = [
+      { key: "F1", name: "Find 發現", color: "#38bdf8" },
+      { key: "F2", name: "Fix 定位", color: "#60a5fa" },
+      { key: "T1", name: "Track 追蹤", color: "#a855f7" },
+      { key: "T2", name: "Target 標定", color: "#f59e0b" },
+      { key: "E",  name: "Engage 接戰", color: "#ef4444" },
+      { key: "A",  name: "Assess 評估", color: "#10b981" },
+      { key: "結案", name: "Closed 結案", color: "#22c55e" }
+    ];
+    const BDA_OPTIONS = ["待確認", "完全摧毀", "喪失戰力", "輕微受損", "未命中"];
+    const STORAGE_KEY = "f2t2ea_killchain_v2";
+
+    let targets = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let tempMedia = []; // 表單暫存
+    let sessionVideos = {}; // 僅限當次開啟播放的影片 Blob URL
+
+    function saveData() {
+      // 存進 localStorage 前過濾掉影片 blob，避免容量爆掉
+      const cleanTargets = targets.map(t => ({
+        ...t,
+        media: (t.media || []).filter(m => m.type === "image")
+      }));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanTargets));
+      } catch (e) {
+        showToast("本機儲存空間已滿，部分照片可能未儲存");
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => el.style.display = "none", 2200);
+    }
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      return d.toTimeString().slice(0, 8);
+    }
+
+    function formatDuration(ms) {
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      const h = Math.floor(m / 60);
+      if (h > 0) return `${h}時${m % 60}分${s}秒`;
+      if (m > 0) return `${m}分${s}秒`;
+      return `${s}秒`;
+    }
+
+    function toggleCustomWeapon() {
+      const val = document.getElementById("fsccWeapon").value;
+      document.getElementById("fsccCustomWeapon").style.display = val === "custom" ? "block" : "none";
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    // 處理照片壓縮與影片上傳
+    function handleMediaUpload(event) {
+      const files = Array.from(event.target.files);
+      files.forEach(file => {
+        if (file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = e => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              const maxW = 800;
+              const scale = Math.min(1, maxW / img.width);
+              canvas.width = img.width * scale;
+              canvas.height = img.height * scale;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              tempMedia.push({
+                id: Date.now() + Math.random(),
+                type: "image",
+                name: file.name,
+                data: canvas.toDataURL("image/jpeg", 0.7)
+              });
+              renderModalMedia();
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        } else if (file.type.startsWith("video/")) {
+          const vidId = "vid_" + Date.now() + "_" + Math.random();
+          const url = URL.createObjectURL(file);
+          sessionVideos[vidId] = url;
+          tempMedia.push({
+            id: vidId,
+            type: "video",
+            name: file.name,
+            data: url
+          });
+          renderModalMedia();
+        }
+      });
+      event.target.value = "";
+    }
+
+    function renderModalMedia() {
+      const box = document.getElementById("modalMediaPreview");
+      box.innerHTML = tempMedia.map((m, idx) => {
+        if (m.type === "image") {
+          return `<div style="position:relative;"><img class="media-thumb" src="${m.data}" /><button class="sm danger" style="position:absolute;top:2px;right:2px;padding:1px 5px;" onclick="removeTempMedia(${idx})">✕</button></div>`;
+        }
+        return `<div class="media-video-badge" style="position:relative;">🎥 影片<button class="sm danger" style="position:absolute;top:2px;right:2px;padding:1px 5px;" onclick="removeTempMedia(${idx})">✕</button></div>`;
+      }).join("");
+    }
+
+    function removeTempMedia(idx) {
+      tempMedia.splice(idx, 1);
+      renderModalMedia();
+    }
+
+    function previewMedia(targetId, mediaId) {
+      const t = targets.find(x => x.id === targetId);
+      if (!t) return;
+      const m = (t.media || []).find(x => x.id == mediaId);
+      if (!m) return;
+      document.getElementById("mediaModalTitle").textContent = m.name || "目標影像預覽";
+      const content = document.getElementById("mediaPreviewContent");
+      if (m.type === "image") {
+        content.innerHTML = `<img src="${m.data}" />`;
+      } else {
+        const src = sessionVideos[m.id] || m.data;
+        content.innerHTML = `<video src="${src}" controls autoplay playsinline></video>`;
+      }
+      openModal("mediaModal");
+    }
+
+    // 新增 / 編輯目標
+    function openTargetModal(id = null) {
+      tempMedia = [];
+      document.getElementById("editTargetId").value = id || "";
+      if (id) {
+        const t = targets.find(x => x.id === id);
+        document.getElementById("targetModalTitle").textContent = "編輯目標";
+        document.getElementById("tCallsign").value = t.callsign;
+        document.getElementById("tPriority").value = t.priority;
+        document.getElementById("tEquipment").value = t.equipment || "其他目標";
+        document.getElementById("tCoords").value = t.coords || "";
+        document.getElementById("tNotes").value = t.notes || "";
+        tempMedia = [...(t.media || [])];
+      } else {
+        document.getElementById("targetModalTitle").textContent = "新增目標";
+        document.getElementById("tCallsign").value = `TGT-${String(targets.length + 1).padStart(2, "0")}`;
+        document.getElementById("tPriority").value = "中";
+        document.getElementById("tEquipment").value = "主戰車 (MBT)";
+        document.getElementById("tCoords").value = "";
+        document.getElementById("tNotes").value = "";
+      }
+      renderModalMedia();
+      openModal("targetModal");
+    }
+
+    function saveTarget() {
+      const id = document.getElementById("editTargetId").value;
+      const callsign = document.getElementById("tCallsign").value.trim();
+      if (!callsign) return alert("請輸入目標代號");
+
+      const priority = document.getElementById("tPriority").value;
+      const equipment = document.getElementById("tEquipment").value;
+      const coords = document.getElementById("tCoords").value.trim();
+      const notes = document.getElementById("tNotes").value.trim();
+
+      if (id) {
+        const t = targets.find(x => x.id === Number(id));
+        if (t) {
+          t.callsign = callsign;
+          t.priority = priority;
+          t.equipment = equipment;
+          t.coords = coords;
+          t.notes = notes;
+          t.media = [...tempMedia];
+        }
+      } else {
+        const now = Date.now();
+        targets.unshift({
+          id: now,
+          callsign,
+          priority,
+          equipment,
+          coords,
+          notes,
+          media: [...tempMedia],
+          stageIndex: 0,
+          history: [{ stageIndex: 0, time: now }],
+          weapon: "",
+          ammo: 0,
+          fireMethod: "",
+          fsccNotes: "",
+          bda: "待確認"
+        });
+      }
+      saveData();
+      closeModal("targetModal");
+      render();
+    }
+
+    // 火協 (FSCC) Modal
+    function openFsccModal(id) {
+      const t = targets.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById("fsccTargetId").value = id;
+      document.getElementById("fsccTargetInfo").innerHTML =
+        `目標：<strong>${t.callsign}</strong> ｜ 裝備：${t.equipment || "未分類"} ｜ 座標：${t.coords || "無"}`;
+
+      // 顯示前線回傳影像
+      const mediaArea = document.getElementById("fsccMediaArea");
+      if (t.media && t.media.length > 0) {
+        mediaArea.innerHTML = `<label>前線回傳影像（點擊放大檢視）：</label><div class="media-strip">` +
+          t.media.map(m => m.type === "image"
+            ? `<img class="media-thumb" src="${m.data}" onclick="previewMedia(${t.id}, '${m.id}')" />`
+            : `<div class="media-video-badge" onclick="previewMedia(${t.id}, '${m.id}')">🎥 影片</div>`
+          ).join("") + `</div>`;
+      } else {
+        mediaArea.innerHTML = `<div class="note-hint">目前尚無上傳照片或影片</div>`;
+      }
+
+      const sel = document.getElementById("fsccWeapon");
+      const customInput = document.getElementById("fsccCustomWeapon");
+      const presets = Array.from(sel.options).map(o => o.value);
+      if (!t.weapon) {
+        sel.value = "";
+        customInput.style.display = "none";
+        customInput.value = "";
+      } else if (presets.includes(t.weapon) && t.weapon !== "custom") {
+        sel.value = t.weapon;
+        customInput.style.display = "none";
+      } else {
+        sel.value = "custom";
+        customInput.style.display = "block";
+        customInput.value = t.weapon;
+      }
+
+      document.getElementById("fsccAmmo").value = t.ammo || 1;
+      document.getElementById("fsccMethod").value = t.fireMethod || "效應射擊 (FFE)";
+      document.getElementById("fsccNotes").value = t.fsccNotes || "";
+      openModal("fsccModal");
+    }
+
+    function saveFscc() {
+      const id = Number(document.getElementById("fsccTargetId").value);
+      const t = targets.find(x => x.id === id);
+      if (!t) return;
+      const selVal = document.getElementById("fsccWeapon").value;
+      const weapon = selVal === "custom" ? document.getElementById("fsccCustomWeapon").value.trim() : selVal;
+      t.weapon = weapon || "未指定";
+      t.ammo = Number(document.getElementById("fsccAmmo").value) || 0;
+      t.fireMethod = document.getElementById("fsccMethod").value;
+      t.fsccNotes = document.getElementById("fsccNotes").value.trim();
+      saveData();
+      closeModal("fsccModal");
+      showToast("火協已指派打擊手段");
+      render();
+    }
+
+    // 推進階段
+    function advanceStage(id) {
+      const t = targets.find(x => x.id === id);
+      if (!t || t.stageIndex >= STAGES.length - 1) return;
+      t.stageIndex += 1;
+      t.history.push({ stageIndex: t.stageIndex, time: Date.now() });
+      saveData();
+      render();
+      // 進入 T2 (Target 標定) 自動彈出火協面板
+      if (t.stageIndex === 3 && !t.weapon) {
+        openFsccModal(t.id);
+      }
+    }
+
+    function updateBda(id, val) {
+      const t = targets.find(x => x.id === id);
+      if (!t) return;
+      t.bda = val;
+      saveData();
+      showToast(`戰果已更新為：${val}`);
+    }
+
+    function deleteTarget(id) {
+      if (!confirm("確定要刪除此目標紀錄？")) return;
+      targets = targets.filter(x => x.id !== id);
+      saveData();
+      render();
+    }
+
+    function renderStats() {
+      let total = 0;
+      const map = {};
+      targets.forEach(t => {
+        if (t.weapon && t.ammo > 0) {
+          total += Number(t.ammo);
+          map[t.weapon] = (map[t.weapon] || 0) + Number(t.ammo);
+        }
+      });
+      document.getElementById("totalAmmoCount").textContent = `${total} 發`;
+      const breakdown = document.getElementById("ammoBreakdown");
+      const keys = Object.keys(map);
+      breakdown.innerHTML = keys.length
+        ? keys.map(k => `<span class="ammo-chip">${k}：<strong>${map[k]}</strong> 發</span>`).join("")
+        : `<span class="ammo-chip">尚無彈藥消耗紀錄</span>`;
+    }
+
+    function render() {
+      renderStats();
+      const list = document.getElementById("targetList");
+      if (!targets.length) {
+        list.innerHTML = `<div class="empty-state">目前沒有追蹤中的目標<br/><br/>點擊右下角「＋ 新增目標」或右上角「範例資料」開始</div>`;
+        return;
+      }
+      const now = Date.now();
+      list.innerHTML = targets.map(t => {
+        const st = STAGES[t.stageIndex];
+        const priClass = t.priority === "高" ? "badge-high" : t.priority === "低" ? "badge-low" : "badge-med";
+        const startTs = t.history[0]?.time || now;
+        const endTs = t.stageIndex === STAGES.length - 1 ? t.history[t.history.length - 1].time : now;
+        const totalDur = formatDuration(endTs - startTs);
+
+        const stepsHtml = STAGES.map((s, idx) =>
+          `<div class="stage-step ${idx < t.stageIndex ? "done" : idx === t.stageIndex ? "active" : ""}">${s.key}</div>`
+        ).join("");
+
+        const timelineHtml = t.history.map((h, i) => {
+          const prev = i > 0 ? t.history[i - 1].time : h.time;
+          const diff = i > 0 ? ` (+${formatDuration(h.time - prev)})` : " (起算)";
+          return `<div class="timeline-row"><span>${STAGES[h.stageIndex].name}</span><span>${formatTime(h.time)}${diff}</span></div>`;
+        }).join("");
+
+        const mediaHtml = (t.media && t.media.length)
+          ? `<div class="media-strip">` + t.media.map(m =>
+              m.type === "image"
+                ? `<img class="media-thumb" src="${m.data}" onclick="previewMedia(${t.id}, '${m.id}')" />`
+                : `<div class="media-video-badge" onclick="previewMedia(${t.id}, '${m.id}')">🎥 影片</div>`
+            ).join("") + `</div>`
+          : "";
+
+        const fsccHtml = t.weapon
+          ? `<div class="fscc-box">
+               <div class="title">🎯 火協已指派：${t.weapon}（${t.ammo} 發）</div>
+               <div>射擊方式：${t.fireMethod || "—"} ${t.fsccNotes ? "｜ " + t.fsccNotes : ""}</div>
+             </div>`
+          : "";
+
+        const bdaHtml = t.stageIndex >= 5
+          ? `<div class="form-group" style="margin-bottom:8px;">
+               <label>擊殺戰果評估 (BDA)</label>
+               <select onchange="updateBda(${t.id}, this.value)">
+                 ${BDA_OPTIONS.map(o => `<option value="${o}" ${t.bda === o ? "selected" : ""}>${o}</option>`).join("")}
+               </select>
+             </div>`
+          : "";
+
+        const nextLabel = t.stageIndex < STAGES.length - 1 ? `推進 → ${STAGES[t.stageIndex + 1].key}` : "已結案";
+
+        return `
+          <div class="target-card" style="--stage-color:${st.color};">
+            <div class="card-top">
+              <div class="callsign">
+                <span>${t.callsign}</span>
+                <span class="badge ${priClass}">${t.priority}</span>
+                <span class="badge">${t.equipment || "未分類"}</span>
+              </div>
+              <span class="badge badge-stage">${st.name}</span>
+            </div>
+            <div class="meta-row">
+              <span>座標: <strong>${t.coords || "未填寫"}</strong></span>
+              <span>總耗時: <strong>${totalDur}</strong></span>
+            </div>
+            ${t.notes ? `<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">偵獲備註：${t.notes}</div>` : ""}
+            ${mediaHtml}
+            ${fsccHtml}
+            <div class="stage-bar">${stepsHtml}</div>
+            <div class="timeline">${timelineHtml}</div>
+            ${bdaHtml}
+            <div class="card-actions">
+              <button class="primary grow" ${t.stageIndex >= STAGES.length - 1 ? "disabled" : ""} onclick="advanceStage(${t.id})">${nextLabel}</button>
+              <button class="warning" onclick="openFsccModal(${t.id})">火協指派</button>
+              <button class="sm" onclick="openTargetModal(${t.id})">編輯</button>
+              <button class="sm danger" onclick="deleteTarget(${t.id})">刪除</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function loadSampleData() {
+      const now = Date.now();
+      targets = [
+        {
+          id: now - 100000,
+          callsign: "TGT-01",
+          priority: "高",
+          equipment: "主戰車 (MBT)",
+          coords: "51R UL 1245 8832",
+          notes: "UAV 發現敵裝甲排於林緣展開",
+          media: [],
+          stageIndex: 3,
+          history: [
+            { stageIndex: 0, time: now - 180000 },
+            { stageIndex: 1, time: now - 140000 },
+            { stageIndex: 2, time: now - 90000 },
+            { stageIndex: 3, time: now - 40000 }
+          ],
+          weapon: "HIMARS (GMLRS)",
+          ammo: 2,
+          fireMethod: "時間目標 (TOT)",
+          fsccNotes: "空域已淨空，火協核准打擊",
+          bda: "待確認"
+        },
+        {
+          id: now - 50000,
+          callsign: "TGT-02",
+          priority: "中",
+          equipment: "火砲 / 火箭砲",
+          coords: "51R UL 1502 8910",
+          notes: "反砲兵雷達偵獲發射陣地",
+          media: [],
+          stageIndex: 5,
+          history: [
+            { stageIndex: 0, time: now - 300000 },
+            { stageIndex: 1, time: now - 260000 },
+            { stageIndex: 2, time: now - 220000 },
+            { stageIndex: 3, time: now - 170000 },
+            { stageIndex: 4, time: now - 100000 },
+            { stageIndex: 5, time: now - 30000 }
+          ],
+          weapon: "155mm 榴彈砲 (HE)",
+          ammo: 6,
+          fireMethod: "效應射擊 (FFE)",
+          fsccNotes: "砲一連執行反制射擊",
+          bda: "喪失戰力"
+        }
+      ];
+      saveData();
+      render();
+      showToast("已載入範例資料");
+    }
+
+    function exportAAR() {
+      if (!targets.length) return showToast("目前沒有資料可匯出");
+      const lines = targets.map(t => {
+        const dur = formatDuration((t.history[t.history.length - 1]?.time || Date.now()) - (t.history[0]?.time || Date.now()));
+        return `[${t.callsign}] ${t.equipment} | 狀態:${STAGES[t.stageIndex].name} | 座標:${t.coords || "無"}\n武器:${t.weapon || "未指派"} (${t.ammo || 0}發) | 射擊:${t.fireMethod || "—"} | BDA:${t.bda || "待確認"} | 總耗時:${dur}`;
+      }).join("\n\n");
+      navigator.clipboard.writeText(`=== F2T2EA 擊殺鏈戰報 (AAR) ===\n\n${lines}`)
+        .then(() => showToast("已複製文字戰報 (AAR)"))
+        .catch(() => alert(lines));
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(targets, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `f2t2ea_aar_${Date.now()}.json`;
+      a.click();
+    }
+
+    render();
+    setInterval(render, 1000);
+  </script>
+</body>
+</html>
