@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>F2T2EA 擊殺鏈（多人同步版）</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%5E%3Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%275%27%2520fill%3D%27%23ef4444%27%2F%5E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <title>F2T2EA 擊殺鏈（多人同步＋目標辨識版）</title>
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%275%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -96,6 +96,29 @@
     .badge-low { background: rgba(34,197,94,0.2); color: #86efac; border-color: #22c55e; }
     .meta-row { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); margin-bottom: 8px; font-family: ui-monospace, monospace; }
     .meta-row strong { color: var(--text); font-family: inherit; }
+
+    .rec-box {
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 8px; padding: 7px 10px; margin-bottom: 8px; font-size: 12px; line-height: 1.45;
+    }
+    .rec-box.unverified {
+      background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.45);
+    }
+    .rec-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px;
+    }
+    .rec-check {
+      display: flex; align-items: center; gap: 6px; font-size: 12px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 8px; cursor: pointer;
+    }
+    .rec-check input { width: auto; margin: 0; }
+    .rec-result {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: rgba(56,189,248,0.1); border: 1px dashed rgba(56,189,248,0.45);
+      font-size: 12px; line-height: 1.5;
+    }
+
     .fscc-box {
       background: rgba(245,158,11,0.08); border: 1px dashed rgba(245,158,11,0.45);
       border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; line-height: 1.5;
@@ -184,6 +207,7 @@
 
   <button class="fab" onclick="openTargetModal()">＋ 新增目標</button>
 
+  <!-- 新增/編輯目標 Modal（含目標辨識輔助） -->
   <div class="modal-backdrop" id="targetModal">
     <div class="modal">
       <h2><span id="targetModalTitle">新增目標</span><button class="sm" onclick="closeModal('targetModal')">✕</button></h2>
@@ -211,6 +235,24 @@
         <div class="note-hint">照片會自動壓縮並同步至雲端；影片僅供上傳者本機當次預覽。</div>
         <div class="media-strip" id="modalMediaPreview" style="margin-top:6px;"></div>
       </div>
+
+      <!-- 目標辨識輔助區塊 -->
+      <div class="form-group" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <label style="margin:0; color:var(--info);">目標辨識輔助（初篩）</label>
+          <button type="button" class="sm info" onclick="runRecognition()">自動分析照片</button>
+        </div>
+        <div class="rec-grid" id="recFeatureGrid"></div>
+        <div class="rec-result" id="recResultBox">尚未執行辨識（可上傳照片後點「自動分析照片」或勾選特徵）</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+          <label class="rec-check" style="margin:0; flex:1;">
+            <input type="checkbox" id="recVerifiedCheck" onchange="syncTempRecVerified()" />
+            <span>已人工複核影像與特徵</span>
+          </label>
+          <button type="button" class="sm primary" onclick="applyRecognitionToEquipment()">套用建議分類</button>
+        </div>
+      </div>
+
       <div style="display:flex; gap:8px; margin-top:12px;">
         <button class="primary" style="flex:1;" onclick="saveTarget()">儲存並同步</button>
         <button onclick="closeModal('targetModal')">取消</button>
@@ -218,11 +260,13 @@
     </div>
   </div>
 
+  <!-- 火協 FSCC Modal -->
   <div class="modal-backdrop" id="fsccModal">
     <div class="modal">
       <h2><span style="color:var(--warning);">火協 (FSCC) 打擊手段選定</span><button class="sm" onclick="closeModal('fsccModal')">✕</button></h2>
       <input type="hidden" id="fsccTargetId" />
       <div id="fsccTargetInfo" style="font-size:12px; color:var(--muted); margin-bottom:8px;"></div>
+      <div id="fsccRecWarning" style="margin-bottom:8px;"></div>
       <div id="fsccMediaArea" style="margin-bottom:10px;"></div>
       <div class="form-group">
         <label>打擊武器系統</label>
@@ -255,6 +299,7 @@
     </div>
   </div>
 
+  <!-- 影像放大 Modal -->
   <div class="modal-backdrop" id="mediaModal" onclick="closeModal('mediaModal')">
     <div class="modal" onclick="event.stopPropagation()">
       <h2><span id="mediaModalTitle">影像預覽</span><button class="sm" onclick="closeModal('mediaModal')">✕</button></h2>
@@ -290,11 +335,22 @@
     ];
     const BDA_OPTIONS = ["待確認", "完全摧毀", "喪失戰力", "輕微受損", "未命中"];
 
+    // 目標辨識規則
+    const FEATURE_RULES = [
+      { key: "tracks", label: "履帶底盤", equipment: "裝甲車 / 步兵戰車", weight: 2 },
+      { key: "cannon", label: "大型砲管／砲塔", equipment: "主戰車 (MBT)", weight: 3 },
+      { key: "arty", label: "自走砲／多管發射架", equipment: "火砲 / 火箭砲", weight: 3 },
+      { key: "radar", label: "雷達天線／防空發射箱", equipment: "防空系統", weight: 3 },
+      { key: "uav", label: "旋翼／機翼輪廓", equipment: "其他目標", weight: 2 },
+      { key: "comms", label: "多支通訊天線／方艙", equipment: "指揮 / 雷達車", weight: 2 }
+    ];
+
     let currentRoom = localStorage.getItem("f2t2ea_room") || "SQN-01";
     document.getElementById("roomInput").value = currentRoom;
 
     let targets = [];
     let tempMedia = [];
+    let tempRecognition = null;
     let sessionVideos = {};
     let db = null;
     let roomRef = null;
@@ -516,6 +572,106 @@
       render();
     }
 
+    // ---------- 目標辨識輔助函式 ----------
+    function renderRecFeatureGrid(selectedKeys = []) {
+      const grid = document.getElementById("recFeatureGrid");
+      grid.innerHTML = FEATURE_RULES.map(r => `
+        <label class="rec-check">
+          <input type="checkbox" value="${r.key}" ${selectedKeys.includes(r.key) ? "checked" : ""} onchange="onRecFeatureChange()" />
+          <span>${r.label}</span>
+        </label>
+      `).join("");
+    }
+
+    function getSelectedFeatureKeys() {
+      return Array.from(document.querySelectorAll('#recFeatureGrid input[type="checkbox"]:checked')).map(el => el.value);
+    }
+
+    function analyzeImageQuick(dataUrl) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = 64; c.height = 64;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, 64, 64);
+          const d = ctx.getImageData(0, 0, 64, 64).data;
+          let green = 0, sand = 0, dark = 0, total = d.length / 4;
+          for (let i = 0; i < d.length; i += 4) {
+            const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
+            if (g > r + 12 && g > b + 8) green++;
+            else if (r > 130 && g > 110 && b < 100) sand++;
+            else if (r < 55 && g < 60 && b < 65) dark++;
+          }
+          resolve(
+            green / total > 0.35 ? "植被／林緣背景" :
+            sand / total > 0.25 ? "沙地／開闊背景" :
+            dark / total > 0.45 ? "低光／夜間影像" : "一般背景"
+          );
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function scoreRecognition(selectedKeys, envHint) {
+      const scores = {};
+      FEATURE_RULES.forEach(r => {
+        if (selectedKeys.includes(r.key)) scores[r.equipment] = (scores[r.equipment] || 0) + r.weight;
+      });
+      const entries = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const topEquipment = entries[0]?.[0] || "其他目標";
+      const topScore = entries[0]?.[1] || 0;
+      const confidence = topScore === 0 ? 20 : Math.min(90, 35 + topScore * 15);
+      return {
+        suggestedEquipment: topEquipment,
+        confidence,
+        features: selectedKeys,
+        envHint: envHint || "未分析影像",
+        verifiedByHuman: document.getElementById("recVerifiedCheck").checked
+      };
+    }
+
+    function renderRecResult() {
+      const box = document.getElementById("recResultBox");
+      if (!tempRecognition) {
+        box.textContent = "尚未執行辨識（可上傳照片後點「自動分析照片」或勾選特徵）";
+        return;
+      }
+      const statusText = tempRecognition.verifiedByHuman ? "✅ 已人工複核" : "⚠️ 尚未人工複核";
+      box.innerHTML = `建議分類：<strong>${tempRecognition.suggestedEquipment}</strong>（信心度 ${tempRecognition.confidence}%）<br/>背景提示：${tempRecognition.envHint} ｜ ${statusText}`;
+    }
+
+    function onRecFeatureChange() {
+      const envHint = tempRecognition?.envHint || "未分析影像";
+      tempRecognition = scoreRecognition(getSelectedFeatureKeys(), envHint);
+      renderRecResult();
+    }
+
+    function syncTempRecVerified() {
+      if (!tempRecognition) {
+        tempRecognition = scoreRecognition(getSelectedFeatureKeys(), "未分析影像");
+      } else {
+        tempRecognition.verifiedByHuman = document.getElementById("recVerifiedCheck").checked;
+      }
+      renderRecResult();
+    }
+
+    async function runRecognition() {
+      const firstImg = tempMedia.find(m => m.type === "image");
+      let envHint = "無照片（僅依特徵判讀）";
+      if (firstImg) envHint = await analyzeImageQuick(firstImg.data);
+      tempRecognition = scoreRecognition(getSelectedFeatureKeys(), envHint);
+      renderRecResult();
+      showToast(`辨識完成：${tempRecognition.suggestedEquipment} (${tempRecognition.confidence}%)`);
+    }
+
+    function applyRecognitionToEquipment() {
+      if (!tempRecognition) return showToast("請先分析照片或勾選特徵");
+      document.getElementById("tEquipment").value = tempRecognition.suggestedEquipment;
+      showToast(`已套用分類：${tempRecognition.suggestedEquipment}`);
+    }
+    // ------------------------------------
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.style.display = "block";
@@ -581,6 +737,7 @@
 
     function openTargetModal(id = null) {
       tempMedia = [];
+      tempRecognition = null;
       document.getElementById("editTargetId").value = id || "";
       if (id) {
         const t = targets.find(x => x.id === id);
@@ -591,6 +748,9 @@
         document.getElementById("tCoords").value = t.coords || "";
         document.getElementById("tNotes").value = t.notes || "";
         tempMedia = [...(t.media || [])];
+        tempRecognition = t.recognition ? { ...t.recognition } : null;
+        renderRecFeatureGrid(tempRecognition?.features || []);
+        document.getElementById("recVerifiedCheck").checked = Boolean(tempRecognition?.verifiedByHuman);
       } else {
         document.getElementById("targetModalTitle").textContent = "新增目標";
         document.getElementById("tCallsign").value = `TGT-${String(targets.length + 1).padStart(2, "0")}`;
@@ -598,7 +758,10 @@
         document.getElementById("tEquipment").value = "主戰車 (MBT)";
         document.getElementById("tCoords").value = "";
         document.getElementById("tNotes").value = "";
+        renderRecFeatureGrid([]);
+        document.getElementById("recVerifiedCheck").checked = false;
       }
+      renderRecResult();
       renderModalMedia();
       openModal("targetModal");
     }
@@ -613,7 +776,8 @@
         equipment: document.getElementById("tEquipment").value,
         coords: document.getElementById("tCoords").value.trim(),
         notes: document.getElementById("tNotes").value.trim(),
-        media: tempMedia.filter(m => m.type === "image")
+        media: tempMedia.filter(m => m.type === "image"),
+        recognition: tempRecognition || null
       };
       if (id) {
         updateTargetFields(Number(id), fields);
@@ -628,6 +792,17 @@
       const t = targets.find(x => x.id === id); if (!t) return;
       document.getElementById("fsccTargetId").value = id;
       document.getElementById("fsccTargetInfo").innerHTML = `目標：<strong>${t.callsign}</strong> ｜ 裝備：${t.equipment} ｜ 座標：${t.coords || "無"}`;
+      const warnBox = document.getElementById("fsccRecWarning");
+      if (t.recognition) {
+        if (!t.recognition.verifiedByHuman) {
+          warnBox.innerHTML = `<div class="rec-box unverified">⚠️ <strong>尚未人工複核，請先核對影像</strong><br/>初篩建議：${t.recognition.suggestedEquipment}（${t.recognition.confidence}%）｜${t.recognition.envHint || ""}</div>`;
+        } else {
+          warnBox.innerHTML = `<div class="rec-box">✅ 已人工複核｜辨識：${t.recognition.suggestedEquipment}（${t.recognition.confidence}%）｜${t.recognition.envHint || ""}</div>`;
+        }
+      } else {
+        warnBox.innerHTML = "";
+      }
+
       document.getElementById("fsccMediaArea").innerHTML = (t.media && t.media.length)
         ? `<div class="media-strip">${t.media.map(m => `<img class="media-thumb" src="${m.data}" onclick="previewMedia(${t.id}, '${m.id}')" />`).join("")}</div>`
         : `<div class="note-hint">尚無前線回傳照片</div>`;
@@ -687,6 +862,9 @@
         const steps = STAGES.map((s, i) => `<div class="stage-step ${i < t.stageIndex ? "done" : i === t.stageIndex ? "active" : ""}">${s.key}</div>`).join("");
         const tl = hist.map((h, i) => `<div class="timeline-row"><span>${STAGES[h.stageIndex].name}</span><span>${formatTime(h.time)}${i > 0 ? " (+" + formatDuration(h.time - hist[i-1].time) + ")" : " (起算)"}</span></div>`).join("");
         const media = (t.media && t.media.length) ? `<div class="media-strip">${t.media.map(m => `<img class="media-thumb" src="${m.data}" onclick="previewMedia(${t.id}, '${m.id}')" />`).join("")}</div>` : "";
+        const recHtml = t.recognition
+          ? `<div class="rec-box ${t.recognition.verifiedByHuman ? "" : "unverified"}">辨識：<strong>${t.recognition.suggestedEquipment}</strong>（${t.recognition.confidence}%）｜${t.recognition.envHint || ""}｜${t.recognition.verifiedByHuman ? "✅ 已複核" : "⚠️ 待複核"}</div>`
+          : "";
         const fscc = t.weapon ? `<div class="fscc-box"><div class="title">🎯 火協已指派：${t.weapon}（${t.ammo} 發）</div><div>射擊：${t.fireMethod || "—"} ${t.fsccNotes ? "｜ " + t.fsccNotes : ""}</div></div>` : "";
         const bda = t.stageIndex >= 5 ? `<div class="form-group" style="margin-bottom:8px;"><label>戰果評估 (BDA)</label><select onchange="updateTargetFields(${t.id}, {bda: this.value})">${BDA_OPTIONS.map(o => `<option ${t.bda === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>` : "";
         const unsyncedBadge = pendingIds.has(t.id) ? `<span class="badge" style="color:#fcd34d;border-color:#f59e0b;">尚未同步</span>` : "";
@@ -697,7 +875,7 @@
           </div>
           <div class="meta-row"><span>座標: <strong>${t.coords || "無"}</strong></span><span>耗時: <strong>${totalDur}</strong></span></div>
           ${t.notes ? `<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">備註：${t.notes}</div>` : ""}
-          ${media}${fscc}
+          ${media}${recHtml}${fscc}
           <div class="stage-bar">${steps}</div>
           <div class="timeline">${tl}</div>
           ${bda}
@@ -715,7 +893,9 @@
       const now = Date.now();
       saveOneTarget({
         id: now - 50000, callsign: "TGT-01", priority: "高", equipment: "主戰車 (MBT)",
-        coords: "51R UL 1245 8832", notes: "UAV 發現敵裝甲排", media: [], stageIndex: 3,
+        coords: "51R UL 1245 8832", notes: "UAV 發現敵裝甲排", media: [],
+        recognition: { suggestedEquipment: "主戰車 (MBT)", confidence: 80, features: ["tracks", "cannon"], envHint: "植被／林緣背景", verifiedByHuman: false },
+        stageIndex: 3,
         history: [{ stageIndex: 0, time: now - 150000 }, { stageIndex: 1, time: now - 110000 }, { stageIndex: 2, time: now - 70000 }, { stageIndex: 3, time: now - 30000 }],
         weapon: "HIMARS (GMLRS)", ammo: 2, fireMethod: "時間目標 (TOT)", fsccNotes: "空域淨空", bda: "待確認"
       });
