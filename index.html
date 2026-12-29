@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>F2T2EA 擊殺鏈（多人同步＋Gemini 辨識版）</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -117,7 +117,7 @@
     .rec-result {
       margin-top: 8px; padding: 8px 10px; border-radius: 8px;
       background: rgba(56,189,248,0.1); border: 1px dashed rgba(56,189,248,0.45);
-      font-size: 12px; line-height: 1.55; white-space: pre-line;
+      font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
     }
 
     .fscc-box {
@@ -702,6 +702,7 @@
         if (typeof node.output_text === "string") parts.push(node.output_text);
         if (node.content) walk(node.content);
         if (node.outputs) walk(node.outputs);
+        if (node.output) walk(node.output);
       };
       walk(data.outputs || data.output || data);
       return parts.join("\n").trim();
@@ -724,7 +725,7 @@
       const box = document.getElementById("recResultBox");
       btn.disabled = true;
       btn.textContent = "AI 分析中...";
-      box.textContent = `正在透過 Interactions API 呼叫 ${modelName} 分析影像...`;
+      box.textContent = `正在呼叫 ${modelName} 分析影像...`;
 
       const promptText = `你是一位軍事裝備辨識專家。請分析這張圖片中的載具，用繁體中文回答，並嚴格照以下格式輸出：
 型號：<最可能的型號或「待確認」>（信心度 XX%）
@@ -748,10 +749,21 @@
           })
         });
 
-        const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error?.message || `HTTP ${res.status}`);
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch { data = { raw: rawText }; }
 
-        const text = const text = extractInteractionText(data) || "無辨識結果（請檢查模型與金鑰權限）";
+        if (!res.ok || data.error) {
+          throw new Error(data.error?.message || `HTTP ${res.status}：${rawText.slice(0, 300)}`);
+        }
+
+        const text = extractInteractionText(data);
+        if (!text) {
+          box.textContent = "API 有回應但抓不到文字，原始回傳：\n" + JSON.stringify(data, null, 2).slice(0, 1200);
+          showToast("回傳格式需調整");
+          return;
+        }
+
         const modelGuess = extractModelGuess(text);
         const confMatch = /(\d{1,3})\s*%/.exec(text);
         const confidence = confMatch ? Math.min(99, Math.max(10, Number(confMatch[1]))) : 75;
