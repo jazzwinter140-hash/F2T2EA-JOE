@@ -751,7 +751,7 @@
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error?.message || `HTTP ${res.status}`);
 
-        const text = extractInteractionText(data) || "無辨識結果（請檢查模型與金鑰權限）";
+        const text = const text = extractInteractionText(data) || "RAW: " + JSON.stringify(data).slice(0, 800)|| "無辨識結果（請檢查模型與金鑰權限）";
         const modelGuess = extractModelGuess(text);
         const confMatch = /(\d{1,3})\s*%/.exec(text);
         const confidence = confMatch ? Math.min(99, Math.max(10, Number(confMatch[1]))) : 75;
