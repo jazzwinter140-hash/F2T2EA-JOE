@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>F2T2EA 擊殺鏈（多人同步＋目標辨識版）</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%275%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <title>F2T2EA 擊殺鏈（多人同步＋Gemini 辨識版）</title>
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -44,6 +44,7 @@
       color: var(--text); background: var(--surface-2);
     }
     button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.primary { background: var(--accent); color: #052e16; border-color: var(--accent); }
     button.warning { background: var(--warning); color: #1c1917; border-color: var(--warning); }
     button.danger { background: rgba(239,68,68,0.15); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
@@ -54,7 +55,7 @@
 
     .sync-bar {
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 10px; margin-bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      padding: 8px 10px; margin-bottom: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
     }
     .sync-bar input {
       flex: 1; min-width: 110px; background: var(--bg); color: var(--text);
@@ -99,14 +100,13 @@
 
     .rec-box {
       background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.35);
-      border-radius: 8px; padding: 7px 10px; margin-bottom: 8px; font-size: 12px; line-height: 1.45;
+      border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; line-height: 1.5;
+      white-space: pre-line;
     }
     .rec-box.unverified {
       background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.45);
     }
-    .rec-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px;
-    }
+    .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
     .rec-check {
       display: flex; align-items: center; gap: 6px; font-size: 12px;
       background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
@@ -116,7 +116,7 @@
     .rec-result {
       margin-top: 8px; padding: 8px 10px; border-radius: 8px;
       background: rgba(56,189,248,0.1); border: 1px dashed rgba(56,189,248,0.45);
-      font-size: 12px; line-height: 1.5;
+      font-size: 12px; line-height: 1.55; white-space: pre-line;
     }
 
     .fscc-box {
@@ -192,6 +192,21 @@
       </div>
     </div>
 
+    <!-- 本機 Gemini API Key 輸入列（僅存此手機 localStorage，不上傳 GitHub） -->
+    <div class="sync-bar">
+      <input type="password" id="geminiKeyInput" placeholder="貼上新的 Gemini API Key（僅存此手機本機）" />
+      <button type="button" class="sm primary" onclick="saveGeminiKey()">存金鑰</button>
+      <button type="button" class="sm danger" onclick="clearGeminiKey()">清除</button>
+      <div class="sync-status-row">
+        <span class="sync-status" id="geminiKeyStatus">金鑰狀態：未設定</span>
+        <select id="geminiModelSelect" style="width:auto; padding:4px 8px; font-size:11px;">
+          <option value="gemini-2.5-flash" selected>gemini-2.5-flash（推薦）</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro（精細複核）</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（省額度）</option>
+        </select>
+      </div>
+    </div>
+
     <div class="stats-card">
       <div class="stats-header">
         <span>總彈藥消耗統計（即時同步）</span>
@@ -207,7 +222,7 @@
 
   <button class="fab" onclick="openTargetModal()">＋ 新增目標</button>
 
-  <!-- 新增/編輯目標 Modal（含目標辨識輔助） -->
+  <!-- 新增/編輯目標 Modal（含 Gemini 看圖辨識＋特徵初篩） -->
   <div class="modal-backdrop" id="targetModal">
     <div class="modal">
       <h2><span id="targetModalTitle">新增目標</span><button class="sm" onclick="closeModal('targetModal')">✕</button></h2>
@@ -236,14 +251,17 @@
         <div class="media-strip" id="modalMediaPreview" style="margin-top:6px;"></div>
       </div>
 
-      <!-- 目標辨識輔助區塊 -->
+      <!-- 目標辨識區塊 -->
       <div class="form-group" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <label style="margin:0; color:var(--info);">目標辨識輔助（初篩）</label>
-          <button type="button" class="sm info" onclick="runRecognition()">自動分析照片</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <label style="margin:0; color:var(--info);">目標辨識（Gemini 看圖＋特徵初篩）</label>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="sm primary" id="aiIdentifyBtn" onclick="identifyWithGemini()">AI 辨識型號</button>
+            <button type="button" class="sm info" onclick="runRecognition()">色彩/特徵初篩</button>
+          </div>
         </div>
         <div class="rec-grid" id="recFeatureGrid"></div>
-        <div class="rec-result" id="recResultBox">尚未執行辨識（可上傳照片後點「自動分析照片」或勾選特徵）</div>
+        <div class="rec-result" id="recResultBox">尚未執行辨識（上傳戰車照後點「AI 辨識型號」）</div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
           <label class="rec-check" style="margin:0; flex:1;">
             <input type="checkbox" id="recVerifiedCheck" onchange="syncTempRecVerified()" />
@@ -324,6 +342,7 @@
 };
     // =========================================================================
 
+    const GEMINI_KEY_STORAGE = "f2t2ea_gemini_key";
     const STAGES = [
       { key: "F1", name: "Find 發現", color: "#38bdf8" },
       { key: "F2", name: "Fix 定位", color: "#60a5fa" },
@@ -335,7 +354,6 @@
     ];
     const BDA_OPTIONS = ["待確認", "完全摧毀", "喪失戰力", "輕微受損", "未命中"];
 
-    // 目標辨識規則
     const FEATURE_RULES = [
       { key: "tracks", label: "履帶底盤", equipment: "裝甲車 / 步兵戰車", weight: 2 },
       { key: "cannon", label: "大型砲管／砲塔", equipment: "主戰車 (MBT)", weight: 3 },
@@ -356,6 +374,32 @@
     let roomRef = null;
     let isFirebaseReady = false;
     let isDbConnected = false;
+
+    function loadGeminiKeyUI() {
+      const saved = localStorage.getItem(GEMINI_KEY_STORAGE) || "";
+      const input = document.getElementById("geminiKeyInput");
+      const status = document.getElementById("geminiKeyStatus");
+      if (input && !input.value) input.value = saved;
+      if (status) {
+        status.textContent = saved
+          ? `金鑰狀態：已存本機（${saved.slice(0, 6)}...）`
+          : "金鑰狀態：未設定（僅存此手機本機）";
+      }
+    }
+    function saveGeminiKey() {
+      const val = (document.getElementById("geminiKeyInput")?.value || "").trim();
+      if (!val) return showToast("請先貼上新的 Gemini API Key");
+      localStorage.setItem(GEMINI_KEY_STORAGE, val);
+      loadGeminiKeyUI();
+      showToast("已儲存至本機（不會上傳 GitHub）");
+    }
+    function clearGeminiKey() {
+      localStorage.removeItem(GEMINI_KEY_STORAGE);
+      const input = document.getElementById("geminiKeyInput");
+      if (input) input.value = "";
+      loadGeminiKeyUI();
+      showToast("已清除本機金鑰");
+    }
 
     function queueKey() { return `f2t2ea_pending_${currentRoom}`; }
     function fallbackKey() { return `f2t2ea_fallback_${currentRoom}`; }
@@ -572,7 +616,7 @@
       render();
     }
 
-    // ---------- 目標辨識輔助函式 ----------
+    // ---------- 目標辨識（Gemini 視覺＋特徵初篩） ----------
     function renderRecFeatureGrid(selectedKeys = []) {
       const grid = document.getElementById("recFeatureGrid");
       grid.innerHTML = FEATURE_RULES.map(r => `
@@ -623,36 +667,124 @@
       const topScore = entries[0]?.[1] || 0;
       const confidence = topScore === 0 ? 20 : Math.min(90, 35 + topScore * 15);
       return {
+        source: "rule",
         suggestedEquipment: topEquipment,
         confidence,
         features: selectedKeys,
         envHint: envHint || "未分析影像",
+        aiSummary: "",
         verifiedByHuman: document.getElementById("recVerifiedCheck").checked
       };
+    }
+
+    function mapEquipmentFromText(text) {
+      const t = text || "";
+      if (/戰車|MBT|T-90|T-80|T-72|ZTZ-99|M1A2|豹2|挑戰者|梅卡瓦/i.test(t)) return "主戰車 (MBT)";
+      if (/步兵戰車|裝甲車|IFV|APC|BMP|BTR|雲豹/i.test(t)) return "裝甲車 / 步兵戰車";
+      if (/火砲|榴彈砲|火箭砲|HIMARS|自走砲|MLRS/i.test(t)) return "火砲 / 火箭砲";
+      if (/防空|SAM|愛國者|雷達車/i.test(t)) return "防空系統";
+      if (/指揮|通訊|方艙/i.test(t)) return "指揮 / 雷達車";
+      return "其他目標";
+    }
+
+    async function identifyWithGemini() {
+      const firstImg = tempMedia.find(m => m.type === "image");
+      if (!firstImg) return showToast("請先上傳一張戰車照片");
+
+      const apiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || document.getElementById("geminiKeyInput")?.value || "").trim();
+      if (!apiKey) return showToast("請先貼上並儲存 Gemini API Key");
+      localStorage.setItem(GEMINI_KEY_STORAGE, apiKey);
+      loadGeminiKeyUI();
+
+      const match = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(firstImg.data || "");
+      if (!match) return showToast("照片格式無法辨識");
+
+      const modelName = document.getElementById("geminiModelSelect")?.value || "gemini-2.5-flash";
+      const btn = document.getElementById("aiIdentifyBtn");
+      const box = document.getElementById("recResultBox");
+      btn.disabled = true;
+      btn.textContent = "AI 分析中...";
+      box.textContent = `正在呼叫 ${modelName} 分析影像...`;
+
+      const promptText = `你是一位軍事裝備辨識專家。請分析這張圖片中的戰車或裝甲載具，用繁體中文精簡回答：
+1. 推測型號（列出最可能的 1～2 款與信心度%）
+2. 裝備類別（主戰車 (MBT) / 裝甲車 / 步兵戰車 / 火砲 / 火箭砲 / 防空系統 / 指揮 / 雷達車 / 其他目標）
+3. 關鍵辨識特徵（砲塔外型、反應裝甲、主砲、負重輪等）
+若非軍事載具請直接說明。`;
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                { inline_data: { mime_type: match[1], data: match[2] } }
+              ]
+            }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error?.message || `HTTP ${res.status}`);
+
+        const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("\n").trim() || "無辨識結果";
+        const confMatch = /(\d{1,3})\s*%/.exec(text);
+        const confidence = confMatch ? Math.min(99, Math.max(10, Number(confMatch[1]))) : 75;
+        const envHint = await analyzeImageQuick(firstImg.data);
+
+        tempRecognition = {
+          source: "gemini",
+          model: modelName,
+          suggestedEquipment: mapEquipmentFromText(text),
+          confidence,
+          features: getSelectedFeatureKeys(),
+          envHint,
+          aiSummary: text,
+          verifiedByHuman: document.getElementById("recVerifiedCheck").checked
+        };
+        renderRecResult();
+        showToast("Gemini 辨識完成");
+      } catch (err) {
+        box.textContent = "AI 辨識失敗：" + err.message;
+        showToast("AI 辨識失敗");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "AI 辨識型號";
+      }
     }
 
     function renderRecResult() {
       const box = document.getElementById("recResultBox");
       if (!tempRecognition) {
-        box.textContent = "尚未執行辨識（可上傳照片後點「自動分析照片」或勾選特徵）";
+        box.textContent = "尚未執行辨識（上傳戰車照後點「AI 辨識型號」）";
         return;
       }
       const statusText = tempRecognition.verifiedByHuman ? "✅ 已人工複核" : "⚠️ 尚未人工複核";
-      box.innerHTML = `建議分類：<strong>${tempRecognition.suggestedEquipment}</strong>（信心度 ${tempRecognition.confidence}%）<br/>背景提示：${tempRecognition.envHint} ｜ ${statusText}`;
+      const header = `建議分類：${tempRecognition.suggestedEquipment}（${tempRecognition.confidence}%）｜${tempRecognition.envHint || ""}｜${statusText}`;
+      box.textContent = tempRecognition.aiSummary ? `${header}\n\n${tempRecognition.aiSummary}` : header;
     }
 
     function onRecFeatureChange() {
       const envHint = tempRecognition?.envHint || "未分析影像";
-      tempRecognition = scoreRecognition(getSelectedFeatureKeys(), envHint);
+      const prevSummary = tempRecognition?.aiSummary || "";
+      const prevSource = tempRecognition?.source || "rule";
+      const next = scoreRecognition(getSelectedFeatureKeys(), envHint);
+      if (prevSource === "gemini" && prevSummary) {
+        tempRecognition = { ...tempRecognition, features: next.features, envHint };
+      } else {
+        tempRecognition = next;
+      }
       renderRecResult();
     }
 
     function syncTempRecVerified() {
+      const checked = document.getElementById("recVerifiedCheck").checked;
       if (!tempRecognition) {
         tempRecognition = scoreRecognition(getSelectedFeatureKeys(), "未分析影像");
-      } else {
-        tempRecognition.verifiedByHuman = document.getElementById("recVerifiedCheck").checked;
       }
+      tempRecognition.verifiedByHuman = checked;
       renderRecResult();
     }
 
@@ -662,15 +794,15 @@
       if (firstImg) envHint = await analyzeImageQuick(firstImg.data);
       tempRecognition = scoreRecognition(getSelectedFeatureKeys(), envHint);
       renderRecResult();
-      showToast(`辨識完成：${tempRecognition.suggestedEquipment} (${tempRecognition.confidence}%)`);
+      showToast(`初篩完成：${tempRecognition.suggestedEquipment} (${tempRecognition.confidence}%)`);
     }
 
     function applyRecognitionToEquipment() {
-      if (!tempRecognition) return showToast("請先分析照片或勾選特徵");
+      if (!tempRecognition) return showToast("請先執行 AI 辨識或初篩");
       document.getElementById("tEquipment").value = tempRecognition.suggestedEquipment;
       showToast(`已套用分類：${tempRecognition.suggestedEquipment}`);
     }
-    // ------------------------------------
+    // ---------------------------------------------------------
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -703,7 +835,7 @@
               const scale = Math.min(1, maxW / img.width);
               canvas.width = img.width * scale; canvas.height = img.height * scale;
               canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-              tempMedia.push({ id: "img_" + Date.now() + Math.floor(Math.random()*999), type: "image", name: file.name, data: canvas.toDataURL("image/jpeg", 0.6) });
+              tempMedia.push({ id: "img_" + Date.now() + Math.floor(Math.random()*999), type: "image", name: file.name, data: canvas.toDataURL("image/jpeg", 0.65) });
               renderModalMedia();
             };
             img.src = e.target.result;
@@ -794,10 +926,11 @@
       document.getElementById("fsccTargetInfo").innerHTML = `目標：<strong>${t.callsign}</strong> ｜ 裝備：${t.equipment} ｜ 座標：${t.coords || "無"}`;
       const warnBox = document.getElementById("fsccRecWarning");
       if (t.recognition) {
+        const summary = t.recognition.aiSummary ? `\n${t.recognition.aiSummary}` : "";
         if (!t.recognition.verifiedByHuman) {
-          warnBox.innerHTML = `<div class="rec-box unverified">⚠️ <strong>尚未人工複核，請先核對影像</strong><br/>初篩建議：${t.recognition.suggestedEquipment}（${t.recognition.confidence}%）｜${t.recognition.envHint || ""}</div>`;
+          warnBox.innerHTML = `<div class="rec-box unverified">⚠️ <strong>尚未人工複核，請先核對影像</strong>\n建議：${t.recognition.suggestedEquipment}（${t.recognition.confidence}%）${summary}</div>`;
         } else {
-          warnBox.innerHTML = `<div class="rec-box">✅ 已人工複核｜辨識：${t.recognition.suggestedEquipment}（${t.recognition.confidence}%）｜${t.recognition.envHint || ""}</div>`;
+          warnBox.innerHTML = `<div class="rec-box">✅ 已人工複核｜建議：${t.recognition.suggestedEquipment}（${t.recognition.confidence}%）${summary}</div>`;
         }
       } else {
         warnBox.innerHTML = "";
@@ -863,7 +996,7 @@
         const tl = hist.map((h, i) => `<div class="timeline-row"><span>${STAGES[h.stageIndex].name}</span><span>${formatTime(h.time)}${i > 0 ? " (+" + formatDuration(h.time - hist[i-1].time) + ")" : " (起算)"}</span></div>`).join("");
         const media = (t.media && t.media.length) ? `<div class="media-strip">${t.media.map(m => `<img class="media-thumb" src="${m.data}" onclick="previewMedia(${t.id}, '${m.id}')" />`).join("")}</div>` : "";
         const recHtml = t.recognition
-          ? `<div class="rec-box ${t.recognition.verifiedByHuman ? "" : "unverified"}">辨識：<strong>${t.recognition.suggestedEquipment}</strong>（${t.recognition.confidence}%）｜${t.recognition.envHint || ""}｜${t.recognition.verifiedByHuman ? "✅ 已複核" : "⚠️ 待複核"}</div>`
+          ? `<div class="rec-box ${t.recognition.verifiedByHuman ? "" : "unverified"}">${t.recognition.source === "gemini" ? "🤖 Gemini" : "📐 初篩"}：<strong>${t.recognition.suggestedEquipment}</strong>（${t.recognition.confidence}%）｜${t.recognition.verifiedByHuman ? "✅ 已複核" : "⚠️ 待複核"}${t.recognition.aiSummary ? "\n" + t.recognition.aiSummary : ""}</div>`
           : "";
         const fscc = t.weapon ? `<div class="fscc-box"><div class="title">🎯 火協已指派：${t.weapon}（${t.ammo} 發）</div><div>射擊：${t.fireMethod || "—"} ${t.fsccNotes ? "｜ " + t.fsccNotes : ""}</div></div>` : "";
         const bda = t.stageIndex >= 5 ? `<div class="form-group" style="margin-bottom:8px;"><label>戰果評估 (BDA)</label><select onchange="updateTargetFields(${t.id}, {bda: this.value})">${BDA_OPTIONS.map(o => `<option ${t.bda === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>` : "";
@@ -894,7 +1027,7 @@
       saveOneTarget({
         id: now - 50000, callsign: "TGT-01", priority: "高", equipment: "主戰車 (MBT)",
         coords: "51R UL 1245 8832", notes: "UAV 發現敵裝甲排", media: [],
-        recognition: { suggestedEquipment: "主戰車 (MBT)", confidence: 80, features: ["tracks", "cannon"], envHint: "植被／林緣背景", verifiedByHuman: false },
+        recognition: { source: "rule", suggestedEquipment: "主戰車 (MBT)", confidence: 80, features: ["tracks", "cannon"], envHint: "植被／林緣背景", aiSummary: "", verifiedByHuman: false },
         stageIndex: 3,
         history: [{ stageIndex: 0, time: now - 150000 }, { stageIndex: 1, time: now - 110000 }, { stageIndex: 2, time: now - 70000 }, { stageIndex: 3, time: now - 30000 }],
         weapon: "HIMARS (GMLRS)", ammo: 2, fireMethod: "時間目標 (TOT)", fsccNotes: "空域淨空", bda: "待確認"
@@ -916,6 +1049,7 @@
     window.addEventListener("online", () => { refreshSyncUI(); flushPendingQueue(); });
     window.addEventListener("offline", () => { isDbConnected = false; refreshSyncUI(); });
 
+    loadGeminiKeyUI();
     initFirebase();
     setInterval(render, 1000);
   </script>
