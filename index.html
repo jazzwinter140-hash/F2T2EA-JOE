@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>F2T2EA 擊殺鏈（多人同步＋Gemini 辨識版）</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -254,7 +254,6 @@
         <div class="form-group"><label>座標 (MGRS / 交會結果)</label><input type="text" id="tCoords" placeholder="51R UL 1234 5678" /></div>
       </div>
 
-      <!-- 5. 觀測所方位角交會輔助 -->
       <div class="sub-panel form-group">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <label style="margin:0; color:var(--accent);">方位角交會輔助（OP-A / OP-B）</label>
@@ -334,7 +333,6 @@
       </div>
       <div class="form-group"><label>火力管制備註</label><input type="text" id="fsccNotes" placeholder="砲一連執行、空域淨空" /></div>
 
-      <!-- 2. 火協複核鎖定與退回重拍 -->
       <div class="sub-panel form-group">
         <label class="rec-check" style="margin:0; margin-bottom:6px;">
           <input type="checkbox" id="fsccVerifyCheck" onchange="refreshFsccLockState()" />
@@ -650,7 +648,6 @@
       render();
     }
 
-    // ---------- 5. 方位角交會輔助 ----------
     function calcIntersection() {
       const azA = Number(document.getElementById("opAzA").value);
       const azB = Number(document.getElementById("opAzB").value);
@@ -684,7 +681,6 @@
       showToast("已填入交會估算座標");
     }
 
-    // ---------- 1. 辨識＋Top 2 候選＋威脅提示 ----------
     function renderRecFeatureGrid(selectedKeys = []) {
       const grid = document.getElementById("recFeatureGrid");
       grid.innerHTML = FEATURE_RULES.map(r => `
@@ -1065,7 +1061,6 @@
       closeModal("targetModal");
     }
 
-    // ---------- 2. 火協複核鎖定與退回重拍 ----------
     function refreshFsccLockState() {
       const id = Number(document.getElementById("fsccTargetId").value);
       const t = targets.find(x => x.id === id);
@@ -1145,7 +1140,20 @@
       if (nextIdx === 3 && !t.weapon) setTimeout(() => openFsccModal(id), 150);
     }
 
+    function updateElapsedTimes() {
+      const now = Date.now();
+      document.querySelectorAll(".elapsed-time[data-start]").forEach(el => {
+        const start = Number(el.dataset.start || now);
+        el.textContent = formatDuration(now - start);
+      });
+    }
+
     function render() {
+      const active = document.activeElement;
+      if (active && active.tagName === "SELECT" && active.closest("#targetList")) {
+        return;
+      }
+
       let total = 0; const map = {};
       targets.forEach(t => { if (t.weapon && t.ammo > 0) { total += Number(t.ammo); map[t.weapon] = (map[t.weapon] || 0) + Number(t.ammo); } });
       document.getElementById("totalAmmoCount").textContent = `${total} 發`;
@@ -1163,9 +1171,12 @@
       const now = Date.now();
       list.innerHTML = targets.map(t => {
         const st = STAGES[t.stageIndex || 0];
+        const isClosed = (t.stageIndex || 0) === STAGES.length - 1;
         const priClass = t.priority === "高" ? "badge-high" : t.priority === "低" ? "badge-low" : "badge-med";
         const hist = t.history || [];
-        const totalDur = formatDuration((t.stageIndex === STAGES.length - 1 ? hist[hist.length - 1]?.time : now) - (hist[0]?.time || now));
+        const startTs = hist[0]?.time || now;
+        const endTs = isClosed ? (hist[hist.length - 1]?.time || now) : now;
+        const totalDur = formatDuration(endTs - startTs);
         const steps = STAGES.map((s, i) => `<div class="stage-step ${i < t.stageIndex ? "done" : i === t.stageIndex ? "active" : ""}">${s.key}</div>`).join("");
         const tl = hist.map((h, i) => `<div class="timeline-row"><span>${STAGES[h.stageIndex].name}</span><span>${formatTime(h.time)}${i > 0 ? " (+" + formatDuration(h.time - hist[i-1].time) + ")" : " (起算)"}</span></div>`).join("");
         const media = (t.media && t.media.length) ? `<div class="media-strip">${t.media.map(m => `<img class="media-thumb" src="${m.data}" onclick="previewMedia(${t.id}, '${m.id}')" />`).join("")}</div>` : "";
@@ -1179,12 +1190,15 @@
         const fscc = t.weapon ? `<div class="fscc-box"><div class="title">🎯 火協已指派：${t.weapon}（${t.ammo} 發）</div><div>射擊：${t.fireMethod || "—"} ${t.fsccNotes ? "｜ " + t.fsccNotes : ""}</div></div>` : "";
         const bda = t.stageIndex >= 5 ? `<div class="form-group" style="margin-bottom:8px;"><label>戰果評估 (BDA)</label><select onchange="updateTargetFields(${t.id}, {bda: this.value})">${BDA_OPTIONS.map(o => `<option ${t.bda === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>` : "";
         const unsyncedBadge = pendingIds.has(t.id) ? `<span class="badge" style="color:#fcd34d;border-color:#f59e0b;">尚未同步</span>` : "";
+        const durHtml = isClosed
+          ? `<strong>${totalDur}</strong>`
+          : `<strong class="elapsed-time" data-start="${startTs}">${totalDur}</strong>`;
         return `<div class="target-card" style="--stage-color:${st.color};">
           <div class="card-top">
             <div class="callsign"><span>${t.callsign}</span><span class="badge ${priClass}">${t.priority}</span><span class="badge">${t.equipment || "未分類"}</span>${modelBadge}${reshootBadge}${unsyncedBadge}</div>
             <span class="badge badge-stage">${st.name}</span>
           </div>
-          <div class="meta-row"><span>座標: <strong>${t.coords || "無"}</strong></span><span>耗時: <strong>${totalDur}</strong></span></div>
+          <div class="meta-row"><span>座標: <strong>${t.coords || "無"}</strong></span><span>耗時: ${durHtml}</span></div>
           ${t.notes ? `<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">備註：${t.notes}</div>` : ""}
           ${reshootBox}${media}${recHtml}${fscc}
           <div class="stage-bar">${steps}</div>
@@ -1211,11 +1225,11 @@
           suggestedEquipment: "火砲 / 火箭砲", confidence: 88, features: ["tracks", "arty"],
           envHint: "一般背景", aiSummary: "", verifiedByHuman: false
         },
-        stageIndex: 3,
-        history: [{ stageIndex: 0, time: now - 150000 }, { stageIndex: 1, time: now - 110000 }, { stageIndex: 2, time: now - 70000 }, { stageIndex: 3, time: now - 30000 }],
-        weapon: "", ammo: 0, fireMethod: "", fsccNotes: "", bda: "待確認"
+        stageIndex: 5,
+        history: [{ stageIndex: 0, time: now - 150000 }, { stageIndex: 1, time: now - 110000 }, { stageIndex: 2, time: now - 70000 }, { stageIndex: 3, time: now - 30000 }, { stageIndex: 4, time: now - 20000 }, { stageIndex: 5, time: now - 10000 }],
+        weapon: "155mm 榴彈砲 (HE)", ammo: 4, fireMethod: "效應射擊 (FFE)", fsccNotes: "測試 BDA 選單", bda: "待確認"
       });
-      showToast("已新增範例目標");
+      showToast("已新增範例目標（含 BDA 階段）");
     }
 
     function exportAAR() {
@@ -1234,7 +1248,7 @@
 
     loadGeminiKeyUI();
     initFirebase();
-    setInterval(render, 1000);
+    setInterval(updateElapsedTimes, 1000);
   </script>
 </body>
 </html>
