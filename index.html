@@ -51,7 +51,8 @@
     button.info { background: rgba(56,189,248,0.15); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
     button.sm { padding: 5px 9px; font-size: 11px; }
 
-    .container { max-width: 680px; margin: 0 auto; padding: 12px 14px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 12px 14px; }
+    .narrow-bar { max-width: 680px; margin-left: auto; margin-right: auto; }
 
     .sync-bar {
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
@@ -75,14 +76,52 @@
 
     .stats-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 14px; margin-bottom: 12px;
+      padding: 12px 14px; margin-bottom: 10px;
     }
     .stats-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
     .stats-total { font-size: 19px; font-weight: 800; color: var(--accent); }
     .ammo-breakdown { display: flex; flex-wrap: wrap; gap: 6px; }
     .ammo-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 11px; }
 
-    .target-list { display: flex; flex-direction: column; gap: 12px; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .seg-group { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 2px; }
+    .seg-btn { border: none; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 7px; }
+    .seg-btn.active { background: var(--info); color: #08121a; font-weight: 700; }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn { padding: 5px 10px; font-size: 11px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+    .pill-btn.active { border-color: var(--accent); color: #86efac; background: rgba(34,197,94,0.14); }
+
+    .target-list { display: flex; flex-direction: column; gap: 12px; max-width: 680px; margin: 0 auto; }
+
+    /* 4 欄式目標看板 */
+    .board-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(255px, 1fr));
+      gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: start;
+    }
+    .board-col {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; min-height: 240px;
+    }
+    .board-col-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid var(--col-color, var(--info));
+      font-size: 13px; font-weight: 800;
+    }
+    .board-col-cards { display: flex; flex-direction: column; gap: 9px; }
+    .board-card {
+      background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--col-color, var(--info));
+      border-radius: 10px; padding: 10px;
+    }
+    .board-card.reshoot { border-color: rgba(239,68,68,0.75); border-left-color: var(--danger); }
+    .board-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .board-card-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .board-card-meta { font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; margin-bottom: 5px; }
+    .board-card-sub { font-size: 11px; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .board-card-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
     .target-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
       padding: 14px; position: relative; overflow: hidden;
@@ -194,7 +233,7 @@
   </header>
 
   <div class="container">
-    <div class="sync-bar">
+    <div class="sync-bar narrow-bar">
       <input type="text" id="roomInput" value="SQN-01" placeholder="中隊/演練頻道代號" />
       <button class="sm primary" onclick="switchRoom()">切換頻道</button>
       <div class="sync-status-row">
@@ -204,7 +243,7 @@
       </div>
     </div>
 
-    <div class="sync-bar">
+    <div class="sync-bar narrow-bar">
       <input type="password" id="geminiKeyInput" placeholder="貼上新的 Gemini API Key（僅存此手機本機）" />
       <button type="button" class="sm primary" onclick="saveGeminiKey()">存金鑰</button>
       <button type="button" class="sm danger" onclick="clearGeminiKey()">清除</button>
@@ -218,13 +257,26 @@
       </div>
     </div>
 
-    <div class="stats-card">
+    <div class="stats-card narrow-bar">
       <div class="stats-header">
         <span>總彈藥消耗統計（即時同步）</span>
         <span class="stats-total" id="totalAmmoCount">0 發</span>
       </div>
       <div class="ammo-breakdown" id="ammoBreakdown">
         <span class="ammo-chip">尚無彈藥消耗紀錄</span>
+      </div>
+    </div>
+
+    <div class="toolbar narrow-bar" id="viewToolbar">
+      <div class="seg-group">
+        <button type="button" class="seg-btn" id="viewListBtn" onclick="setViewMode('list')">列表</button>
+        <button type="button" class="seg-btn" id="viewBoardBtn" onclick="setViewMode('board')">4欄看板</button>
+      </div>
+      <div class="filter-pills">
+        <button type="button" class="pill-btn active" data-filter="all" onclick="setFilterMode('all')">全部</button>
+        <button type="button" class="pill-btn" data-filter="high" onclick="setFilterMode('high')">高優先</button>
+        <button type="button" class="pill-btn" data-filter="unverified" onclick="setFilterMode('unverified')">待複核</button>
+        <button type="button" class="pill-btn" data-filter="reshoot" onclick="setFilterMode('reshoot')">退回重拍</button>
       </div>
     </div>
 
@@ -374,6 +426,7 @@
     // =========================================================================
 
     const GEMINI_KEY_STORAGE = "f2t2ea_gemini_key";
+    const VIEW_MODE_STORAGE = "f2t2ea_view_mode";
     const STAGES = [
       { key: "F1", name: "Find 發現", color: "#38bdf8" },
       { key: "F2", name: "Fix 定位", color: "#60a5fa" },
@@ -382,6 +435,12 @@
       { key: "E",  name: "Engage 接戰", color: "#ef4444" },
       { key: "A",  name: "Assess 評估", color: "#10b981" },
       { key: "結案", name: "Closed 結案", color: "#22c55e" }
+    ];
+    const BOARD_COLS = [
+      { key: "recon",  title: "偵蒐／定位 (F1-T1)", color: "#38bdf8", stages: [0, 1, 2] },
+      { key: "fscc",   title: "待火協標定 (T2)",    color: "#f59e0b", stages: [3] },
+      { key: "engage", title: "接戰中 (E)",         color: "#ef4444", stages: [4] },
+      { key: "assess", title: "評估／結案 (A/結案)", color: "#22c55e", stages: [5, 6] }
     ];
     const BDA_OPTIONS = ["待確認", "完全摧毀", "喪失戰力", "輕微受損", "未命中"];
 
@@ -397,6 +456,9 @@
     let currentRoom = localStorage.getItem("f2t2ea_room") || "SQN-01";
     document.getElementById("roomInput").value = currentRoom;
 
+    let viewMode = localStorage.getItem(VIEW_MODE_STORAGE) || "board";
+    let filterMode = "all";
+
     let targets = [];
     let tempMedia = [];
     let tempRecognition = null;
@@ -406,6 +468,46 @@
     let roomRef = null;
     let isFirebaseReady = false;
     let isDbConnected = false;
+
+    function syncViewButtons() {
+      document.getElementById("viewListBtn").classList.toggle("active", viewMode === "list");
+      document.getElementById("viewBoardBtn").classList.toggle("active", viewMode === "board");
+      document.getElementById("viewToolbar").classList.toggle("narrow-bar", viewMode === "list");
+      const listEl = document.getElementById("targetList");
+      listEl.className = viewMode === "board" ? "board-grid" : "target-list";
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      localStorage.setItem(VIEW_MODE_STORAGE, mode);
+      syncViewButtons();
+      render();
+    }
+
+    function setFilterMode(mode) {
+      filterMode = mode;
+      document.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === mode);
+      });
+      render();
+    }
+
+    function getFilteredTargets() {
+      const list = targets.filter(t => {
+        if (filterMode === "high") return t.priority === "高";
+        if (filterMode === "unverified") return Boolean(t.recognition && !t.recognition.verifiedByHuman);
+        if (filterMode === "reshoot") return Boolean(t.needsReshoot);
+        return true;
+      });
+      return list.sort((a, b) => {
+        const rDiff = (b.needsReshoot ? 1 : 0) - (a.needsReshoot ? 1 : 0);
+        if (rDiff !== 0) return rDiff;
+        const pMap = { "高": 3, "中": 2, "低": 1 };
+        const pDiff = (pMap[b.priority] || 0) - (pMap[a.priority] || 0);
+        if (pDiff !== 0) return pDiff;
+        return (b.id || 0) - (a.id || 0);
+      });
+    }
 
     function loadGeminiKeyUI() {
       const saved = localStorage.getItem(GEMINI_KEY_STORAGE) || "";
@@ -1148,11 +1250,44 @@
       });
     }
 
+    function renderBoardCard(t, colColor, now, pendingIds) {
+      const st = STAGES[t.stageIndex || 0];
+      const isClosed = (t.stageIndex || 0) === STAGES.length - 1;
+      const hist = t.history || [];
+      const startTs = hist[0]?.time || now;
+      const endTs = isClosed ? (hist[hist.length - 1]?.time || now) : now;
+      const totalDur = formatDuration(endTs - startTs);
+      const priClass = t.priority === "高" ? "badge-high" : t.priority === "低" ? "badge-low" : "badge-med";
+      const model = t.recognition?.modelGuess && t.recognition.modelGuess !== "待確認"
+        ? t.recognition.modelGuess : (t.equipment || "未分類");
+      const verifyBadge = t.recognition && !t.recognition.verifiedByHuman
+        ? `<span class="badge" style="color:#fcd34d;border-color:#f59e0b;">待複核</span>` : "";
+      const reshootBadge = t.needsReshoot ? `<span class="badge badge-reshoot">重拍</span>` : "";
+      const unsyncedBadge = pendingIds.has(t.id) ? `<span class="badge" style="color:#fcd34d;border-color:#f59e0b;">未同步</span>` : "";
+      const durHtml = isClosed ? totalDur : `<span class="elapsed-time" data-start="${startTs}">${totalDur}</span>`;
+
+      return `<div class="board-card ${t.needsReshoot ? "reshoot" : ""}" style="--col-color:${colColor};">
+        <div class="board-card-top">
+          <div class="board-card-title"><span>${t.callsign}</span><span class="badge ${priClass}">${t.priority}</span>${reshootBadge}${verifyBadge}${unsyncedBadge}</div>
+          <span class="badge badge-stage" style="--stage-color:${st.color};">${st.key}</span>
+        </div>
+        <div class="board-card-sub"><strong>${model}</strong>${t.weapon ? ` · ${t.weapon} (${t.ammo}發)` : ""}${t.stageIndex >= 5 ? ` · BDA:${t.bda || "待確認"}` : ""}</div>
+        <div class="board-card-meta">${t.coords || "無座標"} · 耗時 ${durHtml}</div>
+        ${t.needsReshoot ? `<div class="board-card-meta" style="color:#fca5a5;">退回：${t.rejectReason || "需重拍"}</div>` : ""}
+        <div class="board-card-actions">
+          <button class="sm primary" ${t.stageIndex >= STAGES.length - 1 ? "disabled" : ""} onclick="advanceStage(${t.id})">${t.stageIndex < STAGES.length - 1 ? "→ " + STAGES[t.stageIndex + 1].key : "已結案"}</button>
+          <button class="sm warning" onclick="openFsccModal(${t.id})">火協</button>
+          <button class="sm" onclick="openTargetModal(${t.id})">編輯</button>
+        </div>
+      </div>`;
+    }
+
     function render() {
       const active = document.activeElement;
       if (active && active.tagName === "SELECT" && active.closest("#targetList")) {
         return;
       }
+      syncViewButtons();
 
       let total = 0; const map = {};
       targets.forEach(t => { if (t.weapon && t.ammo > 0) { total += Number(t.ammo); map[t.weapon] = (map[t.weapon] || 0) + Number(t.ammo); } });
@@ -1164,12 +1299,31 @@
 
       const pendingIds = new Set(getPendingQueue().map(op => op.targetId));
       const list = document.getElementById("targetList");
-      if (!targets.length) {
-        list.innerHTML = `<div class="empty-state">頻道「${currentRoom}」目前無目標<br/><br/>點右下角「＋ 新增目標」或右上角「範例」</div>`;
+      const filtered = getFilteredTargets();
+      const now = Date.now();
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">頻道「${currentRoom}」目前無符合條件的目標<br/><br/>點右下角「＋ 新增目標」或右上角「範例」</div>`;
         return;
       }
-      const now = Date.now();
-      list.innerHTML = targets.map(t => {
+
+      if (viewMode === "board") {
+        list.innerHTML = BOARD_COLS.map(col => {
+          const colTargets = filtered.filter(t => col.stages.includes(t.stageIndex || 0));
+          return `<div class="board-col">
+            <div class="board-col-header" style="--col-color:${col.color};">
+              <span>${col.title}</span>
+              <span class="badge">${colTargets.length}</span>
+            </div>
+            <div class="board-col-cards">
+              ${colTargets.length ? colTargets.map(t => renderBoardCard(t, col.color, now, pendingIds)).join("") : `<div class="note-hint" style="text-align:center;padding:18px 6px;">無目標</div>`}
+            </div>
+          </div>`;
+        }).join("");
+        return;
+      }
+
+      list.innerHTML = filtered.map(t => {
         const st = STAGES[t.stageIndex || 0];
         const isClosed = (t.stageIndex || 0) === STAGES.length - 1;
         const priClass = t.priority === "高" ? "badge-high" : t.priority === "低" ? "badge-low" : "badge-med";
@@ -1227,7 +1381,7 @@
         },
         stageIndex: 5,
         history: [{ stageIndex: 0, time: now - 150000 }, { stageIndex: 1, time: now - 110000 }, { stageIndex: 2, time: now - 70000 }, { stageIndex: 3, time: now - 30000 }, { stageIndex: 4, time: now - 20000 }, { stageIndex: 5, time: now - 10000 }],
-        weapon: "155mm 榴彈砲 (HE)", ammo: 4, fireMethod: "效應射擊 (FFE)", fsccNotes: "測試 BDA 選單", bda: "待確認"
+        weapon: "155mm 榴彈砲 (HE)", ammo: 4, fireMethod: "效應射擊 (FFE)", fsccNotes: "測試 BDA 與 4 欄看板", bda: "待確認"
       });
       showToast("已新增範例目標（含 BDA 階段）");
     }
@@ -1247,6 +1401,7 @@
     window.addEventListener("offline", () => { isDbConnected = false; refreshSyncUI(); });
 
     loadGeminiKeyUI();
+    syncViewButtons();
     initFirebase();
     setInterval(updateElapsedTimes, 1000);
   </script>
