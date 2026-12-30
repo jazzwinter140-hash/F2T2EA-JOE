@@ -414,22 +414,31 @@
       <h2><span style="color:var(--info);">觀測官 (FO) 修正報告</span><button class="sm" onclick="closeModal('foModal')">✕</button></h2>
       <input type="hidden" id="foTargetId" />
       <div id="foTargetInfo" style="font-size:12px; color:var(--muted); margin-bottom:8px;"></div>
-      <div class="row-2">
-        <div class="form-group">
-          <label>偏差方向</label>
-          <select id="foDir">
-            <option value="偏左 (Left)">偏左 (Left)</option>
-            <option value="偏右 (Right)">偏右 (Right)</option>
-            <option value="過遠 / 超射 (Over)">過遠 / 超射 (Over)</option>
-            <option value="過近 / 短射 (Short)">過近 / 短射 (Short)</option>
-            <option value="彈著居中 (On Target)">彈著居中 (On Target)</option>
+
+      <div class="sub-panel form-group">
+        <label style="color:var(--info); margin-bottom:6px;">左右修正</label>
+        <div class="row-2">
+          <select id="foSideDir">
+            <option value="置中">置中 (0)</option>
+            <option value="左" selected>偏左 (L)</option>
+            <option value="右">偏右 (R)</option>
           </select>
-        </div>
-        <div class="form-group">
-          <label>修正量（m / mil）</label>
-          <input type="text" id="foOffset" placeholder="如：50m、L100 / D50" />
+          <input type="text" id="foSideVal" placeholder="如：100m、10mil" />
         </div>
       </div>
+
+      <div class="sub-panel form-group">
+        <label style="color:var(--accent); margin-bottom:6px;">遠近修正</label>
+        <div class="row-2">
+          <select id="foRangeDir">
+            <option value="適中">適中 (0)</option>
+            <option value="遠">過遠 / 超射 (O)</option>
+            <option value="近">過近 / 短射 (S)</option>
+          </select>
+          <input type="text" id="foRangeVal" placeholder="如：100m、5mil" />
+        </div>
+      </div>
+
       <div class="row-2">
         <div class="form-group">
           <label>追加發數</label>
@@ -849,8 +858,10 @@
       if (!t) return;
       document.getElementById("foTargetId").value = id;
       document.getElementById("foTargetInfo").innerHTML = `目標：<strong>${t.callsign}</strong> ｜ 武器：${t.weapon || "未指派"}（目前 ${t.ammo || 0} 發）`;
-      document.getElementById("foDir").value = "偏左 (Left)";
-      document.getElementById("foOffset").value = "";
+      document.getElementById("foSideDir").value = "左";
+      document.getElementById("foSideVal").value = "";
+      document.getElementById("foRangeDir").value = "遠";
+      document.getElementById("foRangeVal").value = "";
       document.getElementById("foAddAmmo").value = isArtilleryWeapon(t.weapon) ? "2" : "0";
       document.getElementById("foAction").value = "adjust";
       document.getElementById("foCountAmmoCheck").checked = true;
@@ -870,15 +881,27 @@
       const t = targets.find(x => x.id === id);
       if (!t) return;
 
-      const dir = document.getElementById("foDir").value;
-      const offset = document.getElementById("foOffset").value.trim();
+      const sideDir = document.getElementById("foSideDir").value;
+      const sideVal = document.getElementById("foSideVal").value.trim();
+      const rangeDir = document.getElementById("foRangeDir").value;
+      const rangeVal = document.getElementById("foRangeVal").value.trim();
+
+      const parts = [];
+      if (sideDir !== "置中" || sideVal) parts.push(`${sideDir}${sideVal || "0"}`);
+      if (rangeDir !== "適中" || rangeVal) parts.push(`${rangeDir}${rangeVal || "0"}`);
+      const dir = parts.length ? parts.join(" / ") : "彈著居中";
+      const offset = "";
+
       const addAmmo = Math.max(0, Number(document.getElementById("foAddAmmo").value) || 0);
       const countAmmo = document.getElementById("foCountAmmoCheck").checked;
       const action = document.getElementById("foAction").value;
       const notes = document.getElementById("foNotes").value.trim();
       const now = Date.now();
 
-      const nextCorrections = [...(t.corrections || []), { time: now, dir, offset, addedAmmo: addAmmo, action, notes }];
+      const nextCorrections = [...(t.corrections || []), {
+        time: now, dir, offset, sideDir, sideVal, rangeDir, rangeVal,
+        addedAmmo: addAmmo, action, notes
+      }];
       const patch = {
         corrections: nextCorrections,
         ammo: countAmmo ? (Number(t.ammo) || 0) + addAmmo : (Number(t.ammo) || 0)
@@ -886,7 +909,7 @@
 
       if (action === "reshoot") {
         patch.needsReshoot = true;
-        patch.rejectReason = `FO 修正退回：${dir} ${offset} ${notes}`.trim();
+        patch.rejectReason = `FO 修正退回：${dir} ${notes}`.trim();
       } else if (action === "assess" && (t.stageIndex || 0) < 5) {
         const nextHist = [...(t.history || []), { stageIndex: 5, time: now }];
         patch.stageIndex = 5;
