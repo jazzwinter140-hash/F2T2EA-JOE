@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>F2T2EA 擊殺鏈（多人同步＋Gemini 辨識版）</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -420,20 +420,20 @@
         <div class="row-2">
           <select id="foSideDir">
             <option value="置中">置中 (0)</option>
-            <option value="左" selected>偏左 (L)</option>
-            <option value="右">偏右 (R)</option>
+            <option value="左" selected>左 (L)</option>
+            <option value="右">右 (R)</option>
           </select>
           <input type="text" id="foSideVal" placeholder="如：100m、10mil" />
         </div>
       </div>
 
       <div class="sub-panel form-group">
-        <label style="color:var(--accent); margin-bottom:6px;">遠近修正</label>
+        <label style="color:var(--accent); margin-bottom:6px;">射程修正（加／減／適中）</label>
         <div class="row-2">
           <select id="foRangeDir">
             <option value="適中">適中 (0)</option>
-            <option value="遠">過遠 / 超射 (O)</option>
-            <option value="近">過近 / 短射 (S)</option>
+            <option value="加" selected>加 (Add)</option>
+            <option value="減">減 (Drop)</option>
           </select>
           <input type="text" id="foRangeVal" placeholder="如：100m、5mil" />
         </div>
@@ -860,7 +860,7 @@
       document.getElementById("foTargetInfo").innerHTML = `目標：<strong>${t.callsign}</strong> ｜ 武器：${t.weapon || "未指派"}（目前 ${t.ammo || 0} 發）`;
       document.getElementById("foSideDir").value = "左";
       document.getElementById("foSideVal").value = "";
-      document.getElementById("foRangeDir").value = "遠";
+      document.getElementById("foRangeDir").value = "加";
       document.getElementById("foRangeVal").value = "";
       document.getElementById("foAddAmmo").value = isArtilleryWeapon(t.weapon) ? "2" : "0";
       document.getElementById("foAction").value = "adjust";
