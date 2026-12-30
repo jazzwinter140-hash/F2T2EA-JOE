@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>F2T2EA 擊殺鏈（多人同步＋Gemini 辨識版）</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -427,6 +427,8 @@
 
     const GEMINI_KEY_STORAGE = "f2t2ea_gemini_key";
     const VIEW_MODE_STORAGE = "f2t2ea_view_mode";
+    const MAX_CLOSED_TARGETS = 5;
+
     const STAGES = [
       { key: "F1", name: "Find 發現", color: "#38bdf8" },
       { key: "F2", name: "Fix 定位", color: "#60a5fa" },
@@ -748,6 +750,35 @@
         showToast("離線中：刪除標記為尚未同步");
       }
       render();
+    }
+
+    function pruneClosedTargets() {
+      const closedStage = STAGES.length - 1;
+      const closedList = targets
+        .filter(t => (t.stageIndex || 0) === closedStage)
+        .sort((a, b) => {
+          const aTime = (a.history && a.history.length ? a.history[a.history.length - 1].time : a.updatedAt) || 0;
+          const bTime = (b.history && b.history.length ? b.history[b.history.length - 1].time : b.updatedAt) || 0;
+          return bTime - aTime;
+        });
+
+      if (closedList.length <= MAX_CLOSED_TARGETS) return;
+
+      const toDelete = closedList.slice(MAX_CLOSED_TARGETS);
+      const deleteIds = new Set(toDelete.map(t => t.id));
+      targets = targets.filter(t => !deleteIds.has(t.id));
+      saveFallbackTargets();
+
+      toDelete.forEach(t => {
+        if (isFirebaseReady && isDbConnected) {
+          db.ref(`rooms/${currentRoom}/targets/${t.id}`).remove()
+            .catch(() => enqueueOperation({ type: "remove", targetId: t.id }));
+        } else {
+          enqueueOperation({ type: "remove", targetId: t.id });
+        }
+      });
+
+      showToast(`已結案超過 ${MAX_CLOSED_TARGETS} 筆，已自動清除最早的 ${toDelete.length} 筆`);
     }
 
     function calcIntersection() {
@@ -1239,6 +1270,10 @@
       const nextIdx = t.stageIndex + 1;
       const newHist = [...(t.history || []), { stageIndex: nextIdx, time: Date.now() }];
       updateTargetFields(id, { stageIndex: nextIdx, history: newHist });
+      if (nextIdx === STAGES.length - 1) {
+        pruneClosedTargets();
+        render();
+      }
       if (nextIdx === 3 && !t.weapon) setTimeout(() => openFsccModal(id), 150);
     }
 
@@ -1278,6 +1313,7 @@
           <button class="sm primary" ${t.stageIndex >= STAGES.length - 1 ? "disabled" : ""} onclick="advanceStage(${t.id})">${t.stageIndex < STAGES.length - 1 ? "→ " + STAGES[t.stageIndex + 1].key : "已結案"}</button>
           <button class="sm warning" onclick="openFsccModal(${t.id})">火協</button>
           <button class="sm" onclick="openTargetModal(${t.id})">編輯</button>
+          <button class="sm danger" onclick="deleteTarget(${t.id})">刪除</button>
         </div>
       </div>`;
     }
