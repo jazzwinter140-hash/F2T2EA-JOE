@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>F2T2EA + S1-S6 指揮所整合版</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -51,7 +51,6 @@
     button.info { background: rgba(56,189,248,0.15); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
     button.sm { padding: 5px 9px; font-size: 11px; }
 
-    /* 全域警報橫幅 */
     .global-banner {
       display: none; background: #dc2626; color: #fff; font-size: 13px; font-weight: 700;
       padding: 9px 14px; justify-content: space-between; align-items: center; gap: 10px;
@@ -59,7 +58,6 @@
     }
     .global-banner.show { display: flex; }
 
-    /* 主分頁導覽列 */
     .main-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
       max-width: 680px; margin: 10px auto 12px; padding: 0 14px;
@@ -117,7 +115,6 @@
 
     .target-list { display: flex; flex-direction: column; gap: 12px; max-width: 680px; margin: 0 auto; }
 
-    /* 4 欄式目標看板 */
     .board-grid {
       display: grid; grid-template-columns: repeat(4, minmax(255px, 1fr));
       gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: start;
@@ -143,7 +140,6 @@
     .board-card-sub { font-size: 11px; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
     .board-card-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
-    /* S1-S6 總表樣式 */
     .toc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     .toc-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -152,6 +148,7 @@
     .toc-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--toc-color, var(--accent)); }
     .toc-card-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--muted); }
     .toc-card-headline { font-size: 14px; font-weight: 700; color: var(--text); margin: 6px 0 4px; line-height: 1.35; }
+    .toc-card-sheet { font-size: 11px; color: #cbd5e1; margin: 4px 0; line-height: 1.35; }
     .toc-card-time { font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; }
     .toc-section {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -287,7 +284,7 @@
   </header>
 
   <div class="global-banner" id="globalBanner">
-    <span id="globalBannerText">⚠️ 警報</span>
+    <span id="globalBannerText">🚨 警報</span>
     <button class="sm" style="background:rgba(0,0,0,0.3); color:#fff; border-color:rgba(255,255,255,0.4);" onclick="clearTocBanner()">解除橫幅</button>
   </div>
 
@@ -297,7 +294,6 @@
   </div>
 
   <div class="container">
-    <!-- 共用：頻道與連線列 -->
     <div class="sync-bar narrow-bar">
       <input type="text" id="roomInput" value="SQN-01" placeholder="中隊/演練頻道代號" />
       <button class="sm primary" onclick="switchRoom()">切換頻道</button>
@@ -308,7 +304,6 @@
       </div>
     </div>
 
-    <!-- ==================== 分頁 1：F2T2EA ==================== -->
     <div id="f2t2eaSection">
       <div class="sync-bar narrow-bar">
         <input type="password" id="geminiKeyInput" placeholder="貼上新的 Gemini API Key（僅存此手機本機）" />
@@ -350,12 +345,9 @@
       <div class="target-list" id="targetList"></div>
     </div>
 
-    <!-- ==================== 分頁 2：S1-S6 戰情總表 ==================== -->
     <div id="tocSection" style="display:none;" class="narrow-bar">
-      <!-- S1~S6 六宮格燈號牆 -->
       <div class="toc-grid" id="tocGrid"></div>
 
-      <!-- 動態同步矩陣 (Sync Timeline) -->
       <div class="toc-section">
         <div class="toc-section-title">
           <span>⏱ 動態同步矩陣 (Sync Timeline)</span>
@@ -364,7 +356,6 @@
         <div id="syncTimelineList"></div>
       </div>
 
-      <!-- 決策支援矩陣 (DSM Triggers) -->
       <div class="toc-section">
         <div class="toc-section-title">
           <span>🚨 決策支援矩陣 (DSM 應變觸發)</span>
@@ -377,8 +368,7 @@
 
   <button class="fab" id="fabAddTarget" onclick="openTargetModal()">＋ 新增目標</button>
 
-  <!-- ==================== 彈窗區 ==================== -->
-  <!-- 原本：新增/編輯目標 -->
+  <!-- 新增/編輯目標 -->
   <div class="modal-backdrop" id="targetModal">
     <div class="modal">
       <h2><span id="targetModalTitle">新增目標</span><button class="sm" onclick="closeModal('targetModal')">✕</button></h2>
@@ -447,7 +437,7 @@
     </div>
   </div>
 
-  <!-- 原本：火協 -->
+  <!-- 火協 -->
   <div class="modal-backdrop" id="fsccModal">
     <div class="modal">
       <h2><span style="color:var(--warning);">火協 (FSCC) 打擊手段選定</span><button class="sm" onclick="closeModal('fsccModal')">✕</button></h2>
@@ -496,7 +486,7 @@
     </div>
   </div>
 
-  <!-- 原本：FO -->
+  <!-- FO -->
   <div class="modal-backdrop" id="foModal">
     <div class="modal">
       <h2><span style="color:var(--info);">觀測官 (FO) 修正報告</span><button class="sm" onclick="closeModal('foModal')">✕</button></h2>
@@ -557,25 +547,38 @@
     </div>
   </div>
 
-  <!-- 新增：編輯 S1-S6 部門狀態 -->
+  <!-- S1~S6 專屬掛表 Modal -->
   <div class="modal-backdrop" id="tocDeptModal">
     <div class="modal">
-      <h2><span id="tocDeptModalTitle">更新部門狀態</span><button class="sm" onclick="closeModal('tocDeptModal')">✕</button></h2>
+      <h2><span id="tocDeptModalTitle">更新部門掛表</span><button class="sm" onclick="closeModal('tocDeptModal')">✕</button></h2>
       <input type="hidden" id="tocDeptCode" />
+
+      <div id="tocDeptSheetFields" class="sub-panel form-group"></div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>燈號模式</label>
+          <select id="tocDeptAutoMode" onchange="recalcTocPreview()">
+            <option value="AUTO" selected>自動算燈號（推薦）</option>
+            <option value="MANUAL">手動指定燈號</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>狀態燈號</label>
+          <select id="tocDeptLight">
+            <option value="GREEN">🟢 正常 (GREEN)</option>
+            <option value="YELLOW">🟡 注意 (YELLOW)</option>
+            <option value="RED">🔴 緊急 (RED)</option>
+          </select>
+        </div>
+      </div>
+
       <div class="form-group">
-        <label>狀態燈號</label>
-        <select id="tocDeptLight">
-          <option value="GREEN">🟢 正常 (GREEN)</option>
-          <option value="YELLOW">🟡 注意 / 異常 (YELLOW)</option>
-          <option value="RED">🔴 緊急 / 缺乏 (RED)</option>
-        </select>
+        <label>一句話核心摘要（留空則依掛表自動產生）</label>
+        <input type="text" id="tocDeptHeadline" placeholder="自動產生或手動輸入" />
       </div>
       <div class="form-group">
-        <label>一句話核心摘要（顯示在六宮格上）</label>
-        <input type="text" id="tocDeptHeadline" placeholder="例：可用兵力 92%、彈藥存量 28%" />
-      </div>
-      <div class="form-group">
-        <label>詳細備註</label>
+        <label>補充備註</label>
         <input type="text" id="tocDeptNote" placeholder="可填入補給點座標、干擾頻率等" />
       </div>
       <label class="rec-check" id="tocS2OverrideWrap" style="display:none; margin-bottom:10px;">
@@ -589,7 +592,7 @@
     </div>
   </div>
 
-  <!-- 新增：同步時間軸節點 -->
+  <!-- 同步時間軸節點 -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
       <h2><span>新增同步矩陣節點</span><button class="sm" onclick="closeModal('syncModal')">✕</button></h2>
@@ -605,7 +608,7 @@
     </div>
   </div>
 
-  <!-- 新增：DSM 決策點 -->
+  <!-- DSM 決策點 -->
   <div class="modal-backdrop" id="dsmModal">
     <div class="modal">
       <h2><span>新增 DSM 決策點 (DP)</span><button class="sm" onclick="closeModal('dsmModal')">✕</button></h2>
@@ -668,12 +671,12 @@
     const BDA_OPTIONS = ["待確認", "完全摧毀", "喪失戰力", "輕微受損", "未命中"];
 
     const DEPTS = [
-      { code: "S1", label: "人事" },
-      { code: "S2", label: "情報" },
-      { code: "S3", label: "作戰" },
-      { code: "S4", label: "後勤" },
-      { code: "S5", label: "民軍/計畫" },
-      { code: "S6", label: "通資" }
+      { code: "S1", label: "人事編組" },
+      { code: "S2", label: "敵可能行動" },
+      { code: "S3", label: "任務管制" },
+      { code: "S4", label: "補給妥善" },
+      { code: "S5", label: "民軍預案" },
+      { code: "S6", label: "通資電戰" }
     ];
     const LIGHT_COLOR = { GREEN: "#22c55e", YELLOW: "#f59e0b", RED: "#ef4444" };
     const LIGHT_TEXT = { GREEN: "🟢 正常", YELLOW: "🟡 注意", RED: "🔴 緊急" };
@@ -949,7 +952,7 @@
       showToast(`已切換頻道：${currentRoom}`);
     }
 
-    // ==================== S1~S6 / 同步矩陣 / DSM 邏輯 ====================
+    // ==================== S1~S6 專屬掛表與自動算燈號 ====================
     function renderGlobalBanner() {
       const msg = tocData?.meta?.active_banner || "";
       const el = document.getElementById("globalBanner");
@@ -963,26 +966,242 @@
     }
 
     function clearTocBanner() {
-      if (isFirebaseReady && isDbConnected) {
-        db.ref(`rooms/${currentRoom}/toc/meta/active_banner`).set("");
-      } else {
-        tocData.meta = { ...(tocData.meta || {}), active_banner: "" };
-        renderGlobalBanner();
-      }
+      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/meta/active_banner`).set("");
+      else { tocData.meta = { ...(tocData.meta || {}), active_banner: "" }; renderGlobalBanner(); }
       showToast("已解除警報橫幅");
     }
 
     function getAutoS2Status() {
       const active = targets.filter(t => (t.stageIndex || 0) < STAGES.length - 1);
-      if (!active.length) return { light: "GREEN", headline: "無未結案目標", note: "與 F2T2EA 同步" };
+      if (!active.length) return { light: "GREEN", headline: "無未結案目標", sheetSummary: "F2T2EA 追蹤 0 筆" };
       const highCnt = active.filter(t => t.priority === "高").length;
       const unverifiedCnt = active.filter(t => t.recognition && !t.recognition.verifiedByHuman).length;
       const light = highCnt >= 3 ? "RED" : (unverifiedCnt > 0 || highCnt > 0) ? "YELLOW" : "GREEN";
       return {
         light,
         headline: `F2T2EA 追蹤 ${active.length} 筆（高優先 ${highCnt}）`,
-        note: unverifiedCnt ? `尚有 ${unverifiedCnt} 筆待複核` : "皆已複核或無 AI 提示"
+        sheetSummary: unverifiedCnt ? `待複核 ${unverifiedCnt} 筆` : "皆已複核"
       };
+    }
+
+    function computeAutoDeptLightAndHeadline(code, sheet) {
+      const s = sheet || {};
+      if (code === "S1") {
+        const total = Math.max(1, Number(s.authorized) || 100);
+        const avail = Number(s.available) || 0;
+        const pct = Math.round((avail / total) * 100);
+        const light = pct < 70 ? "RED" : pct < 85 ? "YELLOW" : "GREEN";
+        return { light, headline: `可用 ${avail}/${total} (${pct}%)`, summary: `編現 ${s.present || 0}/${total} · 傷亡 ${s.casualties || 0}` };
+      }
+      if (code === "S2") {
+        const threat = s.threat_level || "LOW";
+        const light = threat === "HIGH" ? "RED" : threat === "MED" ? "YELLOW" : "GREEN";
+        return { light, headline: s.mlcoa ? `MLCOA：${s.mlcoa}` : "尚未填報 MLCOA", summary: s.mdcoa ? `MDCOA：${s.mdcoa}` : (s.nai_focus || "") };
+      }
+      if (code === "S3") {
+        const reserve = s.reserve_status || "STANDBY";
+        const light = reserve === "COMMITTED" ? "RED" : reserve === "ALERT" ? "YELLOW" : "GREEN";
+        return { light, headline: s.mission || "任務管制中", summary: `主攻：${s.main_effort || "-"} · 預備隊：${reserve}` };
+      }
+      if (code === "S4") {
+        const vals = [Number(s.ammo_pct ?? 100), Number(s.fuel_pct ?? 100), Number(s.food_pct ?? 100), Number(s.ready_pct ?? 100)];
+        const minPct = Math.min(...vals);
+        const light = minPct < 30 ? "RED" : minPct < 50 ? "YELLOW" : "GREEN";
+        return { light, headline: `最低妥善 ${minPct}%（彈${s.ammo_pct ?? 100}%/油${s.fuel_pct ?? 100}%）`, summary: `ASP/ATP：${s.asp_loc || "未設"}` };
+      }
+      if (code === "S5") {
+        const civ = s.civil_status || "CLEAR";
+        const light = civ === "EVAC" ? "RED" : civ === "BLOCKED" ? "YELLOW" : "GREEN";
+        return { light, headline: `預案：${s.next_branch || "主計畫"}`, summary: `交管/民情：${civ} · ${s.infra_note || ""}` };
+      }
+      if (code === "S6") {
+        const pri = s.primary_net || "OK";
+        const jam = Boolean(s.jamming);
+        const light = pri === "DOWN" ? "RED" : (jam || pri === "DEGRADED") ? "YELLOW" : "GREEN";
+        return { light, headline: `主網 ${pri}${jam ? " / 電戰干擾" : ""}`, summary: `SOI：${s.soi || "V1"} · 備援：${s.backup_net || "待命"}` };
+      }
+      return { light: "GREEN", headline: "已更新", summary: "" };
+    }
+
+    function renderSheetForm(code, sheet = {}) {
+      const wrap = document.getElementById("tocDeptSheetFields");
+      if (code === "S1") {
+        wrap.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;">S1 人員編組表</div>
+          <div class="row-3">
+            <div><label>編制員額</label><input type="number" id="s1_auth" value="${sheet.authorized ?? 120}" oninput="recalcTocPreview()" /></div>
+            <div><label>現有員額</label><input type="number" id="s1_pres" value="${sheet.present ?? 115}" oninput="recalcTocPreview()" /></div>
+            <div><label>可用兵力</label><input type="number" id="s1_avail" value="${sheet.available ?? 110}" oninput="recalcTocPreview()" /></div>
+          </div>
+          <div class="row-2" style="margin-top:6px;">
+            <div><label>傷亡數</label><input type="number" id="s1_cas" value="${sheet.casualties ?? 0}" oninput="recalcTocPreview()" /></div>
+            <div><label>戰俘/失蹤</label><input type="number" id="s1_pow" value="${sheet.pow_missing ?? 0}" /></div>
+          </div>
+          <div style="margin-top:6px;"><label>連隊編組簡述</label><input type="text" id="s1_roster" value="${sheet.roster_note || ""}" placeholder="例：一連 38/40、二連 36/40" /></div>`;
+      } else if (code === "S2") {
+        wrap.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--info);margin-bottom:6px;">S2 敵可能行動 (MLCOA / MDCOA)</div>
+          <div class="form-group"><label>最可能行動 (MLCOA)</label><input type="text" id="s2_mlcoa" value="${sheet.mlcoa || ""}" placeholder="例：沿 14 號道向南迂迴" oninput="recalcTocPreview()" /></div>
+          <div class="form-group"><label>最危險行動 (MDCOA)</label><input type="text" id="s2_mdcoa" value="${sheet.mdcoa || ""}" placeholder="例：電戰壓制後強渡橋樑" /></div>
+          <div class="row-2">
+            <div><label>NAI 焦點座標</label><input type="text" id="s2_nai" value="${sheet.nai_focus || ""}" placeholder="NAI-2" /></div>
+            <div><label>威脅等級</label><select id="s2_threat" onchange="recalcTocPreview()">
+              <option value="LOW" ${(sheet.threat_level||"LOW")==="LOW"?"selected":""}>低 (LOW)</option>
+              <option value="MED" ${sheet.threat_level==="MED"?"selected":""}>中 (MED)</option>
+              <option value="HIGH" ${sheet.threat_level==="HIGH"?"selected":""}>高 (HIGH)</option>
+            </select></div>
+          </div>`;
+      } else if (code === "S3") {
+        wrap.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--warning);margin-bottom:6px;">S3 任務與兵力管制表</div>
+          <div class="form-group"><label>現行任務</label><input type="text" id="s3_mission" value="${sheet.mission || ""}" placeholder="例：封鎖北側橋樑" oninput="recalcTocPreview()" /></div>
+          <div class="row-2">
+            <div><label>主攻/助攻位置</label><input type="text" id="s3_main" value="${sheet.main_effort || ""}" placeholder="例：裝步連於河岸" /></div>
+            <div><label>預備隊狀態</label><select id="s3_reserve" onchange="recalcTocPreview()">
+              <option value="STANDBY" ${(sheet.reserve_status||"STANDBY")==="STANDBY"?"selected":""}>待命</option>
+              <option value="ALERT" ${sheet.reserve_status==="ALERT"?"selected":""}>準備投入</option>
+              <option value="COMMITTED" ${sheet.reserve_status==="COMMITTED"?"selected":""}>已投入</option>
+            </select></div>
+          </div>`;
+      } else if (code === "S4") {
+        wrap.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;">S4 補給現量與妥善表 (%)</div>
+          <div class="row-2">
+            <div><label>彈藥 %</label><input type="number" min="0" max="100" id="s4_ammo" value="${sheet.ammo_pct ?? 85}" oninput="recalcTocPreview()" /></div>
+            <div><label>油料 %</label><input type="number" min="0" max="100" id="s4_fuel" value="${sheet.fuel_pct ?? 80}" oninput="recalcTocPreview()" /></div>
+          </div>
+          <div class="row-2" style="margin-top:6px;">
+            <div><label>糧水 %</label><input type="number" min="0" max="100" id="s4_food" value="${sheet.food_pct ?? 90}" oninput="recalcTocPreview()" /></div>
+            <div><label>裝備妥善 %</label><input type="number" min="0" max="100" id="s4_ready" value="${sheet.ready_pct ?? 92}" oninput="recalcTocPreview()" /></div>
+          </div>
+          <div style="margin-top:6px;"><label>前推補給點 (ASP/ATP)</label><input type="text" id="s4_asp" value="${sheet.asp_loc || ""}" placeholder="例：ATP-1 距主線 4km" /></div>`;
+      } else if (code === "S5") {
+        wrap.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--info);margin-bottom:6px;">S5 階段轉換與民軍表</div>
+          <div class="row-2">
+            <div><label>下一階段/預案</label><input type="text" id="s5_branch" value="${sheet.next_branch || ""}" placeholder="例：預案 B 防禦" oninput="recalcTocPreview()" /></div>
+            <div><label>民情/交管</label><select id="s5_civ" onchange="recalcTocPreview()">
+              <option value="CLEAR" ${(sheet.civil_status||"CLEAR")==="CLEAR"?"selected":""}>淨空正常</option>
+              <option value="BLOCKED" ${sheet.civil_status==="BLOCKED"?"selected":""}>道路阻滯</option>
+              <option value="EVAC" ${sheet.civil_status==="EVAC"?"selected":""}>須撤離</option>
+            </select></div>
+          </div>
+          <div style="margin-top:6px;"><label>基礎設施/協調</label><input type="text" id="s5_infra" value="${sheet.infra_note || ""}" placeholder="例：已協調地方封路" /></div>`;
+      } else if (code === "S6") {
+        wrap.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--info);margin-bottom:6px;">S6 通聯與電戰掛表</div>
+          <div class="row-2">
+            <div><label>主網狀態</label><select id="s6_pri" onchange="recalcTocPreview()">
+              <option value="OK" ${(sheet.primary_net||"OK")==="OK"?"selected":""}>正常</option>
+              <option value="DEGRADED" ${sheet.primary_net==="DEGRADED"?"selected":""}>不穩/降級</option>
+              <option value="DOWN" ${sheet.primary_net==="DOWN"?"selected":""}>中斷</option>
+            </select></div>
+            <div><label>備援網</label><input type="text" id="s6_bak" value="${sheet.backup_net || "待命"}" placeholder="待命 / 已啟用" /></div>
+          </div>
+          <div class="row-2" style="margin-top:6px;">
+            <div><label>現行 SOI/頻率</label><input type="text" id="s6_soi" value="${sheet.soi || "SOI-V1"}" /></div>
+            <label class="rec-check" style="margin-top:18px;"><input type="checkbox" id="s6_jam" ${sheet.jamming?"checked":""} onchange="recalcTocPreview()" /><span>遭電戰干擾</span></label>
+          </div>`;
+      }
+    }
+
+    function collectSheetForm(code) {
+      if (code === "S1") return {
+        authorized: Number(document.getElementById("s1_auth")?.value) || 0,
+        present: Number(document.getElementById("s1_pres")?.value) || 0,
+        available: Number(document.getElementById("s1_avail")?.value) || 0,
+        casualties: Number(document.getElementById("s1_cas")?.value) || 0,
+        pow_missing: Number(document.getElementById("s1_pow")?.value) || 0,
+        roster_note: (document.getElementById("s1_roster")?.value || "").trim()
+      };
+      if (code === "S2") return {
+        mlcoa: (document.getElementById("s2_mlcoa")?.value || "").trim(),
+        mdcoa: (document.getElementById("s2_mdcoa")?.value || "").trim(),
+        nai_focus: (document.getElementById("s2_nai")?.value || "").trim(),
+        threat_level: document.getElementById("s2_threat")?.value || "LOW"
+      };
+      if (code === "S3") return {
+        mission: (document.getElementById("s3_mission")?.value || "").trim(),
+        main_effort: (document.getElementById("s3_main")?.value || "").trim(),
+        reserve_status: document.getElementById("s3_reserve")?.value || "STANDBY"
+      };
+      if (code === "S4") return {
+        ammo_pct: Number(document.getElementById("s4_ammo")?.value) || 0,
+        fuel_pct: Number(document.getElementById("s4_fuel")?.value) || 0,
+        food_pct: Number(document.getElementById("s4_food")?.value) || 0,
+        ready_pct: Number(document.getElementById("s4_ready")?.value) || 0,
+        asp_loc: (document.getElementById("s4_asp")?.value || "").trim()
+      };
+      if (code === "S5") return {
+        next_branch: (document.getElementById("s5_branch")?.value || "").trim(),
+        civil_status: document.getElementById("s5_civ")?.value || "CLEAR",
+        infra_note: (document.getElementById("s5_infra")?.value || "").trim()
+      };
+      if (code === "S6") return {
+        primary_net: document.getElementById("s6_pri")?.value || "OK",
+        backup_net: (document.getElementById("s6_bak")?.value || "").trim(),
+        soi: (document.getElementById("s6_soi")?.value || "").trim(),
+        jamming: Boolean(document.getElementById("s6_jam")?.checked)
+      };
+      return {};
+    }
+
+    function recalcTocPreview() {
+      const code = document.getElementById("tocDeptCode").value;
+      const mode = document.getElementById("tocDeptAutoMode").value;
+      if (mode !== "AUTO") return;
+      const sheet = collectSheetForm(code);
+      const calc = computeAutoDeptLightAndHeadline(code, sheet);
+      document.getElementById("tocDeptLight").value = calc.light;
+      const hlInput = document.getElementById("tocDeptHeadline");
+      if (!hlInput.dataset.touched) hlInput.value = calc.headline;
+    }
+
+    function openTocDeptModal(code) {
+      const d = DEPTS.find(x => x.code === code);
+      const item = tocData.status_summary?.[code] || {};
+      document.getElementById("tocDeptCode").value = code;
+      document.getElementById("tocDeptModalTitle").textContent = `${code} ${d?.label || ""} 掛表`;
+      renderSheetForm(code, item.sheet || {});
+      document.getElementById("tocDeptAutoMode").value = item.auto_mode || "AUTO";
+      document.getElementById("tocDeptLight").value = item.light || "GREEN";
+      const hlInput = document.getElementById("tocDeptHeadline");
+      hlInput.value = item.headline || "";
+      delete hlInput.dataset.touched;
+      hlInput.oninput = () => { hlInput.dataset.touched = "1"; };
+      document.getElementById("tocDeptNote").value = item.note || "";
+      document.getElementById("tocS2OverrideWrap").style.display = code === "S2" ? "flex" : "none";
+      document.getElementById("tocS2Override").checked = Boolean(item.manual_override);
+      if ((item.auto_mode || "AUTO") === "AUTO" && !item.sheet) recalcTocPreview();
+      openModal("tocDeptModal");
+    }
+
+    function saveTocDept() {
+      const code = document.getElementById("tocDeptCode").value;
+      const sheet = collectSheetForm(code);
+      const autoMode = document.getElementById("tocDeptAutoMode").value;
+      const calc = computeAutoDeptLightAndHeadline(code, sheet);
+      const manualHeadline = document.getElementById("tocDeptHeadline").value.trim();
+
+      const payload = {
+        sheet,
+        auto_mode: autoMode,
+        light: autoMode === "AUTO" ? calc.light : document.getElementById("tocDeptLight").value,
+        headline: manualHeadline || calc.headline,
+        sheet_summary: calc.summary,
+        note: document.getElementById("tocDeptNote").value.trim(),
+        manual_override: code === "S2" ? document.getElementById("tocS2Override").checked : false,
+        updated_at: Date.now()
+      };
+      if (isFirebaseReady && isDbConnected) {
+        db.ref(`rooms/${currentRoom}/toc/status_summary/${code}`).set(payload);
+      } else {
+        tocData.status_summary = { ...(tocData.status_summary || {}), [code]: payload };
+        localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
+        renderToc();
+      }
+      closeModal("tocDeptModal");
+      showToast(`${code} 掛表已同步`);
     }
 
     function renderToc() {
@@ -991,10 +1210,10 @@
       const autoS2 = getAutoS2Status();
 
       grid.innerHTML = DEPTS.map(d => {
-        let item = summary[d.code] || { light: "GREEN", headline: "尚未填報", note: "" };
+        let item = summary[d.code] || { light: "GREEN", headline: "尚未填報", sheet_summary: "", note: "" };
         let isAuto = false;
         if (d.code === "S2" && !item.manual_override) {
-          item = { ...item, ...autoS2 };
+          item = { ...item, light: autoS2.light, headline: autoS2.headline, sheet_summary: item.sheet?.mlcoa ? `MLCOA：${item.sheet.mlcoa}` : autoS2.sheetSummary };
           isAuto = true;
         }
         const color = LIGHT_COLOR[item.light] || LIGHT_COLOR.GREEN;
@@ -1006,11 +1225,11 @@
               <span>${LIGHT_TEXT[item.light] || "🟢 正常"}</span>
             </div>
             <div class="toc-card-headline">${item.headline || "尚未填報"}</div>
+            ${item.sheet_summary ? `<div class="toc-card-sheet">${item.sheet_summary}</div>` : ""}
             <div class="toc-card-time">${isAuto ? "🔄 F2T2EA 連動" : timeStr}${item.note ? " · " + item.note : ""}</div>
           </button>`;
       }).join("");
 
-      // 同步時間軸
       const syncObj = tocData.sync_timeline || {};
       const syncKeys = Object.keys(syncObj).sort((a, b) => (syncObj[a].createdAt || 0) - (syncObj[b].createdAt || 0));
       document.getElementById("syncTimelineList").innerHTML = syncKeys.length
@@ -1028,7 +1247,6 @@
           }).join("")
         : `<div class="note-hint">尚無同步節點，點右上角「＋ 新增節點」建立。</div>`;
 
-      // DSM 決策點
       const dsmObj = tocData.dsm_triggers || {};
       const dsmKeys = Object.keys(dsmObj);
       document.getElementById("dsmList").innerHTML = dsmKeys.length
@@ -1056,39 +1274,6 @@
         : `<div class="note-hint">尚無 DSM 決策點，點右上角「＋ 新增 DP」建立。</div>`;
     }
 
-    function openTocDeptModal(code) {
-      const d = DEPTS.find(x => x.code === code);
-      const item = tocData.status_summary?.[code] || {};
-      document.getElementById("tocDeptCode").value = code;
-      document.getElementById("tocDeptModalTitle").textContent = `更新 ${code} ${d?.label || ""}`;
-      document.getElementById("tocDeptLight").value = item.light || "GREEN";
-      document.getElementById("tocDeptHeadline").value = item.headline || "";
-      document.getElementById("tocDeptNote").value = item.note || "";
-      document.getElementById("tocS2OverrideWrap").style.display = code === "S2" ? "flex" : "none";
-      document.getElementById("tocS2Override").checked = Boolean(item.manual_override);
-      openModal("tocDeptModal");
-    }
-
-    function saveTocDept() {
-      const code = document.getElementById("tocDeptCode").value;
-      const payload = {
-        light: document.getElementById("tocDeptLight").value,
-        headline: document.getElementById("tocDeptHeadline").value.trim() || "已更新",
-        note: document.getElementById("tocDeptNote").value.trim(),
-        manual_override: code === "S2" ? document.getElementById("tocS2Override").checked : false,
-        updated_at: Date.now()
-      };
-      if (isFirebaseReady && isDbConnected) {
-        db.ref(`rooms/${currentRoom}/toc/status_summary/${code}`).set(payload);
-      } else {
-        tocData.status_summary = { ...(tocData.status_summary || {}), [code]: payload };
-        localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
-        renderToc();
-      }
-      closeModal("tocDeptModal");
-      showToast(`${code} 狀態已同步`);
-    }
-
     function openSyncModal() {
       document.getElementById("syncTimeInput").value = "H+00m";
       document.getElementById("syncDeptsInput").value = "S3";
@@ -1104,21 +1289,13 @@
         depts: document.getElementById("syncDeptsInput").value.trim() || "S3",
         title, done: false, createdAt: Date.now()
       };
-      if (isFirebaseReady && isDbConnected) {
-        db.ref(`rooms/${currentRoom}/toc/sync_timeline/${id}`).set(payload);
-      } else {
-        tocData.sync_timeline = { ...(tocData.sync_timeline || {}), [id]: payload };
-        renderToc();
-      }
+      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/sync_timeline/${id}`).set(payload);
+      else { tocData.sync_timeline = { ...(tocData.sync_timeline || {}), [id]: payload }; renderToc(); }
       closeModal("syncModal");
     }
     function toggleSyncDone(id, done) {
-      if (isFirebaseReady && isDbConnected) {
-        db.ref(`rooms/${currentRoom}/toc/sync_timeline/${id}/done`).set(done);
-      } else if (tocData.sync_timeline?.[id]) {
-        tocData.sync_timeline[id].done = done;
-        renderToc();
-      }
+      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/sync_timeline/${id}/done`).set(done);
+      else if (tocData.sync_timeline?.[id]) { tocData.sync_timeline[id].done = done; renderToc(); }
     }
     function deleteSyncItem(id) {
       if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/sync_timeline/${id}`).remove();
