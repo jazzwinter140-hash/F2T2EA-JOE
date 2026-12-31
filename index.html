@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>F2T2EA + S1-S6 指揮所整合版</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%3E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%3E%253C%2Fsvg%27%22%2C%22sizes%22%3A%22192x192%22%2C%22type%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -181,6 +181,19 @@
     .dsm-card.triggered { border-color: var(--danger); border-left-color: var(--danger); background: rgba(239,68,68,0.1); }
     .dsm-meta { font-size: 11px; color: var(--muted); margin: 4px 0; line-height: 1.45; }
 
+    .nai-row {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px; margin-bottom: 6px; font-size: 12px;
+    }
+    .nai-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nai-status-pill {
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .nai-status-pill.MONITORING { color: #7dd3fc; border-color: rgba(56,189,248,0.5); }
+    .nai-status-pill.TRIGGERED { color: #fca5a5; border-color: rgba(239,68,68,0.6); background: rgba(239,68,68,0.15); }
+    .nai-status-pill.CLEARED { color: #86efac; border-color: rgba(34,197,94,0.45); }
+
     .log-row {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
       background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
@@ -277,7 +290,7 @@
       align-items: center; justify-content: center; padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 16px; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 16px; }
     .modal h2 { margin: 0 0 12px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
     .form-group { margin-bottom: 10px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
@@ -780,7 +793,7 @@
     let logFilterMode = "all";
 
     let targets = [];
-    let tocData = { status_summary: {}, sync_timeline: {}, dsm_triggers: {}, event_logs: {}, meta: {} };
+    let tocData = { status_summary: {}, nai_items: {}, sync_timeline: {}, dsm_triggers: {}, event_logs: {}, meta: {} };
     let tempMedia = [];
     let tempRecognition = null;
     let tempIntersection = null;
@@ -812,11 +825,17 @@
       const input = document.getElementById("s4_ammo");
       const perInput = document.getElementById("s4_ammo_per_pct");
       const btn = document.getElementById("s4ApplyAmmoBtn");
+      const hint = document.getElementById("s4AmmoCalcHint");
       if (!input || !btn) return;
+      const consumed = getTotalAmmoConsumed();
       const basePct = Number(input.value);
       const perPct = normalizeAmmoPerPct(perInput?.value);
+      const deduction = Math.floor(consumed / perPct);
       const suggested = getSuggestedS4AmmoPct(Number.isFinite(basePct) ? basePct : 100, perPct);
       btn.textContent = `一鍵依消耗建議 (${suggested}%)`;
+      if (hint) {
+        hint.textContent = `累計消耗 ${consumed} 發 ÷ ${perPct} 發/1% = 建議扣 ${deduction}%（基準 ${Number.isFinite(basePct) ? basePct : 100}% → 建議 ${suggested}%）`;
+      }
     }
 
     function applyAmmoSuggestionToS4() {
@@ -830,8 +849,95 @@
       document.getElementById("tocDeptAutoMode").value = "AUTO";
       const hlInput = document.getElementById("tocDeptHeadline");
       if (hlInput) delete hlInput.dataset.touched;
+      refreshS4AmmoSuggestionUi();
       recalcTocPreview();
       showToast(`已依每 ${perPct} 發扣 1% 建議更新彈藥為 ${suggested}%`);
+    }
+
+    function getNaiList() {
+      const obj = tocData?.nai_items || {};
+      return Object.keys(obj)
+        .map(id => ({ id, ...obj[id] }))
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    }
+
+    function addNaiItem() {
+      const code = (document.getElementById("naiCodeInput")?.value || "").trim() || `NAI-${getNaiList().length + 1}`;
+      const area = (document.getElementById("naiAreaInput")?.value || "").trim();
+      const windowStr = (document.getElementById("naiWindowInput")?.value || "").trim();
+      const linkedDp = (document.getElementById("naiDpInput")?.value || "").trim();
+      const status = document.getElementById("naiStatusInput")?.value || "MONITORING";
+      if (!area && !windowStr) return showToast("請至少輸入 NAI 座標/軸線或監控時窗");
+
+      const id = "nai_" + Date.now();
+      const payload = { code, area, windowStr, linkedDp, status, createdAt: Date.now() };
+      if (isFirebaseReady && isDbConnected) {
+        db.ref(`rooms/${currentRoom}/toc/nai_items/${id}`).set(payload);
+      } else {
+        tocData.nai_items = { ...(tocData.nai_items || {}), [id]: payload };
+        localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
+      }
+      document.getElementById("naiCodeInput").value = `NAI-${getNaiList().length + 1}`;
+      document.getElementById("naiAreaInput").value = "";
+      document.getElementById("naiWindowInput").value = "";
+      document.getElementById("naiDpInput").value = "";
+      renderS2NaiList();
+      recalcTocPreview();
+      renderToc();
+      showToast(`已新增 ${code}`);
+    }
+
+    function cycleNaiStatus(id) {
+      const order = ["MONITORING", "TRIGGERED", "CLEARED"];
+      const item = tocData.nai_items?.[id];
+      if (!item) return;
+      const next = order[(order.indexOf(item.status || "MONITORING") + 1) % order.length];
+      if (isFirebaseReady && isDbConnected) {
+        db.ref(`rooms/${currentRoom}/toc/nai_items/${id}/status`).set(next);
+      } else {
+        item.status = next;
+        localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
+      }
+      if (next === "TRIGGERED") {
+        writeEventLog("S2", `${item.code || "NAI"} 已觸發（${item.area || "無座標"}）`, "urgent");
+      }
+      renderS2NaiList();
+      recalcTocPreview();
+      renderToc();
+    }
+
+    function deleteNaiItem(id) {
+      if (isFirebaseReady && isDbConnected) {
+        db.ref(`rooms/${currentRoom}/toc/nai_items/${id}`).remove();
+      } else {
+        delete tocData.nai_items[id];
+        localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
+      }
+      renderS2NaiList();
+      recalcTocPreview();
+      renderToc();
+    }
+
+    function renderS2NaiList() {
+      const el = document.getElementById("s2NaiList");
+      if (!el) return;
+      const list = getNaiList();
+      const statusLabel = { MONITORING: "監控中", TRIGGERED: "已觸發", CLEARED: "已解除" };
+      el.innerHTML = list.length
+        ? list.map(n => `
+            <div class="nai-row">
+              <div class="nai-row-top">
+                <strong>${n.code || "NAI"}</strong>
+                <span class="nai-status-pill ${n.status || "MONITORING"}">${statusLabel[n.status] || "監控中"}</span>
+              </div>
+              <div class="note-hint">${n.area || "未設座標"}${n.windowStr ? " · 時窗 " + n.windowStr : ""}${n.linkedDp ? " · 關聯 " + n.linkedDp : ""}</div>
+              <div style="display:flex; gap:6px; margin-top:6px;">
+                <button type="button" class="sm info" onclick="cycleNaiStatus('${n.id}')">切換狀態</button>
+                <button type="button" class="sm danger" onclick="deleteNaiItem('${n.id}')">刪除</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="note-hint">尚未新增 NAI；可同時建立多組觀測區（如 NAI-1 橋樑、NAI-2 側翼）。</div>`;
     }
 
     function switchMainTab(tab) {
@@ -873,11 +979,16 @@
       let item = summary[code] || { light: "GREEN", headline: "尚未填報", sheet_summary: "", note: "" };
       let isAuto = false;
       if (code === "S2" && !item.manual_override) {
+        const naiList = getNaiList();
+        const activeNais = naiList.filter(n => n.status !== "CLEARED");
+        const naiBrief = activeNais.length
+          ? `NAI ${activeNais.map(n => `${n.code}(${n.status === "TRIGGERED" ? "觸發" : "監控"})`).join("、")}`
+          : (item.sheet?.nai_focus ? `NAI：${item.sheet.nai_focus}` : autoS2.sheetSummary);
         item = {
           ...item,
           light: autoS2.light,
           headline: autoS2.headline,
-          sheet_summary: item.sheet?.mlcoa ? `MLCOA：${item.sheet.mlcoa}` : autoS2.sheetSummary
+          sheet_summary: item.sheet?.mlcoa ? `MLCOA：${item.sheet.mlcoa} · ${naiBrief}` : naiBrief
         };
         isAuto = true;
       }
@@ -895,6 +1006,11 @@
       const ewLine = s6Sheet.jamming
         ? `干擾中（${jamSince || "時間未填"}、半徑 ${s6Sheet.jam_radius || "未填"}m）｜SOI ${s6Sheet.soi || "V1"}｜備援 ${s6Sheet.backup_net || "SOI-V2"}${affected}${counter}${pace ? "｜PACE:" + pace : ""}`
         : `正常（主網 ${s6Sheet.primary_net || "OK"}）｜SOI ${s6Sheet.soi || "V1"}${pace ? "｜PACE:" + pace : ""}`;
+
+      const naiList = getNaiList();
+      const naiLines = naiList.map(n =>
+        `- ${n.code || "NAI"} [${n.status === "TRIGGERED" ? "已觸發" : n.status === "CLEARED" ? "已解除" : "監控中"}]：${n.area || "無座標"}${n.windowStr ? "（時窗 " + n.windowStr + "）" : ""}${n.linkedDp ? " → " + n.linkedDp : ""}`
+      );
 
       const abnormalDepts = DEPTS
         .map(d => ({ d, ...getDeptDisplayState(d.code) }))
@@ -924,6 +1040,8 @@
       return [
         `=== 交接班摘要 [${currentRoom}] @ ${nowStr} ===`,
         `【S6 EW 狀態】${ewLine}`,
+        `【NAI 監控清單 (${naiList.length})】`,
+        naiLines.length ? naiLines.join("\n") : "- 無",
         `【S1～S6 異常警示 (${abnormalDepts.length})】`,
         abnormalDepts.length ? abnormalDepts.join("\n") : "- 無（皆為正常）",
         `【已觸發 DP (${triggeredDps.length})】`,
@@ -1123,7 +1241,7 @@
       const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("填入你的");
       if (!configured) {
         targets = JSON.parse(localStorage.getItem(fallbackKey()) || "[]");
-        tocData = JSON.parse(localStorage.getItem(tocFallbackKey()) || '{"status_summary":{},"sync_timeline":{},"dsm_triggers":{},"event_logs":{},"meta":{}}');
+        tocData = JSON.parse(localStorage.getItem(tocFallbackKey()) || '{"status_summary":{},"nai_items":{},"sync_timeline":{},"dsm_triggers":{},"event_logs":{},"meta":{}}');
         renderGlobalBanner();
         renderEwBanner();
         refreshSyncUI();
@@ -1167,7 +1285,7 @@
 
       tocRef = db.ref(`rooms/${currentRoom}/toc`);
       tocRef.on("value", snap => {
-        tocData = snap.val() || { status_summary: {}, sync_timeline: {}, dsm_triggers: {}, event_logs: {}, meta: {} };
+        tocData = snap.val() || { status_summary: {}, nai_items: {}, sync_timeline: {}, dsm_triggers: {}, event_logs: {}, meta: {} };
         localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
         renderGlobalBanner();
         renderEwBanner();
@@ -1185,7 +1303,7 @@
         flushPendingQueue();
       } else {
         targets = JSON.parse(localStorage.getItem(fallbackKey()) || "[]");
-        tocData = JSON.parse(localStorage.getItem(tocFallbackKey()) || '{"status_summary":{},"sync_timeline":{},"dsm_triggers":{},"event_logs":{},"meta":{}}');
+        tocData = JSON.parse(localStorage.getItem(tocFallbackKey()) || '{"status_summary":{},"nai_items":{},"sync_timeline":{},"dsm_triggers":{},"event_logs":{},"meta":{}}');
         renderGlobalBanner();
         renderEwBanner();
         refreshSyncUI();
@@ -1231,10 +1349,17 @@
 
     function getAutoS2Status() {
       const active = targets.filter(t => (t.stageIndex || 0) < STAGES.length - 1);
-      if (!active.length) return { light: "GREEN", headline: "無未結案目標", sheetSummary: "F2T2EA 追蹤 0 筆" };
+      const triggeredNais = getNaiList().filter(n => n.status === "TRIGGERED").length;
+      if (!active.length) {
+        return {
+          light: triggeredNais > 0 ? "RED" : "GREEN",
+          headline: triggeredNais > 0 ? `NAI 已觸發 ${triggeredNais} 處` : "無未結案目標",
+          sheetSummary: "F2T2EA 追蹤 0 筆"
+        };
+      }
       const highCnt = active.filter(t => t.priority === "高").length;
       const unverifiedCnt = active.filter(t => t.recognition && !t.recognition.verifiedByHuman).length;
-      const light = highCnt >= 3 ? "RED" : (unverifiedCnt > 0 || highCnt > 0) ? "YELLOW" : "GREEN";
+      const light = (highCnt >= 3 || triggeredNais > 0) ? "RED" : (unverifiedCnt > 0 || highCnt > 0) ? "YELLOW" : "GREEN";
       return {
         light,
         headline: `F2T2EA 追蹤 ${active.length} 筆（高優先 ${highCnt}）`,
@@ -1253,8 +1378,13 @@
       }
       if (code === "S2") {
         const threat = s.threat_level || "LOW";
-        const light = threat === "HIGH" ? "RED" : threat === "MED" ? "YELLOW" : "GREEN";
-        return { light, headline: s.mlcoa ? `MLCOA：${s.mlcoa}` : "尚未填報 MLCOA", summary: s.mdcoa ? `MDCOA：${s.mdcoa}` : (s.nai_focus || "") };
+        const naiList = getNaiList();
+        const trigCount = naiList.filter(n => n.status === "TRIGGERED").length;
+        const light = (threat === "HIGH" || trigCount > 0) ? "RED" : threat === "MED" ? "YELLOW" : "GREEN";
+        const naiSummary = naiList.length
+          ? `NAI ${naiList.filter(n => n.status !== "CLEARED").length}/${naiList.length} 啟用${trigCount ? `（${trigCount}觸發）` : ""}`
+          : (s.nai_focus || "無");
+        return { light, headline: s.mlcoa ? `MLCOA：${s.mlcoa}` : "尚未填報 MLCOA", summary: `${naiSummary}${s.mdcoa ? " · MDCOA：" + s.mdcoa : ""}` };
       }
       if (code === "S3") {
         const reserve = s.reserve_status || "STANDBY";
@@ -1306,13 +1436,32 @@
           <div class="form-group"><label>最可能行動 (MLCOA)</label><input type="text" id="s2_mlcoa" value="${sheet.mlcoa || ""}" placeholder="例：沿 14 號道向南迂迴" oninput="recalcTocPreview()" /></div>
           <div class="form-group"><label>最危險行動 (MDCOA)</label><input type="text" id="s2_mdcoa" value="${sheet.mdcoa || ""}" placeholder="例：電戰壓制後強渡橋樑" /></div>
           <div class="row-2">
-            <div><label>NAI 焦點座標</label><input type="text" id="s2_nai" value="${sheet.nai_focus || ""}" placeholder="NAI-2" /></div>
+            <div><label>主要 NAI 簡述</label><input type="text" id="s2_nai" value="${sheet.nai_focus || ""}" placeholder="NAI-1 / NAI-2" /></div>
             <div><label>威脅等級</label><select id="s2_threat" onchange="recalcTocPreview()">
               <option value="LOW" ${(sheet.threat_level||"LOW")==="LOW"?"selected":""}>低 (LOW)</option>
               <option value="MED" ${sheet.threat_level==="MED"?"selected":""}>中 (MED)</option>
               <option value="HIGH" ${sheet.threat_level==="HIGH"?"selected":""}>高 (HIGH)</option>
             </select></div>
+          </div>
+          <div class="sub-panel" style="margin-top:8px;">
+            <div style="font-size:12px;font-weight:700;color:var(--warning);margin-bottom:6px;">多組 NAI 觀測區管理</div>
+            <div class="row-2">
+              <div><label>代號</label><input type="text" id="naiCodeInput" value="NAI-${getNaiList().length + 1}" placeholder="NAI-1" /></div>
+              <div><label>狀態</label><select id="naiStatusInput">
+                <option value="MONITORING">監控中</option>
+                <option value="TRIGGERED">已觸發</option>
+                <option value="CLEARED">已解除</option>
+              </select></div>
+            </div>
+            <div class="row-3" style="margin-top:6px;">
+              <div><label>座標/軸線</label><input type="text" id="naiAreaInput" placeholder="北側橋樑" /></div>
+              <div><label>監控時窗</label><input type="text" id="naiWindowInput" placeholder="21:00-23:00" /></div>
+              <div><label>關聯 DP</label><input type="text" id="naiDpInput" placeholder="DP-1" /></div>
+            </div>
+            <button type="button" class="sm info" style="margin-top:6px;width:100%;" onclick="addNaiItem()">＋ 加入 NAI 清單</button>
+            <div id="s2NaiList" style="margin-top:8px;"></div>
           </div>`;
+        renderS2NaiList();
       } else if (code === "S3") {
         wrap.innerHTML = `
           <div style="font-size:12px;font-weight:700;color:var(--warning);margin-bottom:6px;">S3 任務與兵力管制表</div>
@@ -1335,6 +1484,7 @@
             <span style="font-size:12px;font-weight:700;color:var(--accent);">S4 補給現量與妥善表 (%) · 消耗 ${consumed} 發</span>
             <button type="button" class="sm info" id="s4ApplyAmmoBtn" onclick="applyAmmoSuggestionToS4()">一鍵依消耗建議 (${suggestedAmmo}%)</button>
           </div>
+          <div class="note-hint" id="s4AmmoCalcHint" style="margin-bottom:6px;"></div>
           <div class="row-3">
             <div><label>彈藥 %</label><input type="number" min="0" max="100" id="s4_ammo" value="${baseAmmo}" oninput="refreshS4AmmoSuggestionUi();recalcTocPreview()" /></div>
             <div><label>每幾發扣 1%</label><input type="number" min="1" max="500" id="s4_ammo_per_pct" value="${perPct}" oninput="refreshS4AmmoSuggestionUi();recalcTocPreview()" /></div>
@@ -1345,6 +1495,7 @@
             <div><label>裝備妥善 %</label><input type="number" min="0" max="100" id="s4_ready" value="${sheet.ready_pct ?? 92}" oninput="recalcTocPreview()" /></div>
           </div>
           <div style="margin-top:6px;"><label>前推補給點 (ASP/ATP)</label><input type="text" id="s4_asp" value="${sheet.asp_loc || ""}" placeholder="例：ATP-1 距主線 4km" /></div>`;
+        refreshS4AmmoSuggestionUi();
       } else if (code === "S5") {
         wrap.innerHTML = `
           <div style="font-size:12px;font-weight:700;color:var(--info);margin-bottom:6px;">S5 階段轉換與民軍表</div>
@@ -1395,12 +1546,17 @@
         pow_missing: Number(document.getElementById("s1_pow")?.value) || 0,
         roster_note: (document.getElementById("s1_roster")?.value || "").trim()
       };
-      if (code === "S2") return {
-        mlcoa: (document.getElementById("s2_mlcoa")?.value || "").trim(),
-        mdcoa: (document.getElementById("s2_mdcoa")?.value || "").trim(),
-        nai_focus: (document.getElementById("s2_nai")?.value || "").trim(),
-        threat_level: document.getElementById("s2_threat")?.value || "LOW"
-      };
+      if (code === "S2") {
+        const naiList = getNaiList();
+        const rawNai = (document.getElementById("s2_nai")?.value || "").trim();
+        const autoNai = naiList.length ? naiList.map(n => n.code).join(" / ") : "";
+        return {
+          mlcoa: (document.getElementById("s2_mlcoa")?.value || "").trim(),
+          mdcoa: (document.getElementById("s2_mdcoa")?.value || "").trim(),
+          nai_focus: rawNai || autoNai,
+          threat_level: document.getElementById("s2_threat")?.value || "LOW"
+        };
+      }
       if (code === "S3") return {
         mission: (document.getElementById("s3_mission")?.value || "").trim(),
         main_effort: (document.getElementById("s3_main")?.value || "").trim(),
