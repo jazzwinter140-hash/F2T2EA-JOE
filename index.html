@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>F2T2EA + S1-S6 指揮所整合版</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%3E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%3E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -166,12 +166,13 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px 14px; margin-bottom: 12px;
     }
-    .toc-section-title { font-size: 14px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .toc-section-title { font-size: 14px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sync-item {
       display: flex; align-items: flex-start; gap: 8px; padding: 8px; border-radius: 8px;
       background: var(--bg); border: 1px solid var(--border); margin-bottom: 6px;
     }
-    .sync-item.done { opacity: 0.6; text-decoration: line-through; }
+    .sync-item.done { opacity: 0.65; }
+    .sync-item.done .sync-title { text-decoration: line-through; }
     .sync-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
     .dsm-card {
       background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--warning);
@@ -185,7 +186,14 @@
       background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
       padding: 8px 10px; margin-bottom: 6px; font-size: 12px;
     }
+    .log-row.level-urgent { border-left: 3px solid var(--danger); }
+    .log-row.level-todo { border-left: 3px solid var(--warning); }
+    .log-row.resolved { opacity: 0.6; }
     .log-time { font-family: ui-monospace, monospace; color: var(--info); font-weight: 700; font-size: 11px; }
+    .log-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-right: 4px; border: 1px solid var(--border); }
+    .log-tag.urgent { color: #fca5a5; border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.15); }
+    .log-tag.todo { color: #fcd34d; border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.15); }
+    .log-tag.normal { color: #86efac; border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); }
 
     .target-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -380,7 +388,12 @@
       <div class="toc-section">
         <div class="toc-section-title">
           <span>📝 戰情記事簿 (Event Log / 交接班)</span>
-          <button type="button" class="sm danger" onclick="clearEventLogs()">清空</button>
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button type="button" class="sm pill-btn active" data-log-filter="all" onclick="setLogFilter('all')">全部</button>
+            <button type="button" class="sm pill-btn" data-log-filter="open_todo" onclick="setLogFilter('open_todo')">待辦</button>
+            <button type="button" class="sm pill-btn" data-log-filter="urgent" onclick="setLogFilter('urgent')">重要</button>
+            <button type="button" class="sm danger" onclick="clearEventLogs()">清空</button>
+          </div>
         </div>
         <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
           <select id="logDeptSelect" style="width:auto; padding:6px 8px; font-size:12px;">
@@ -388,7 +401,12 @@
             <option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option>
             <option value="S4">S4</option><option value="S5">S5</option><option value="S6">S6</option>
           </select>
-          <input type="text" id="logInput" style="flex:1; min-width:160px; padding:6px 10px; font-size:13px;" placeholder="例：捕獲敵情人員、某排油料低於 40%" onkeydown="if(event.key==='Enter')addEventLog()" />
+          <select id="logLevelSelect" style="width:auto; padding:6px 8px; font-size:12px;">
+            <option value="normal">一般</option>
+            <option value="todo">待辦</option>
+            <option value="urgent">重要</option>
+          </select>
+          <input type="text" id="logInput" style="flex:1; min-width:150px; padding:6px 10px; font-size:13px;" placeholder="例：捕獲敵情人員、某排油料低於 40%" onkeydown="if(event.key==='Enter')addEventLog()" />
           <button type="button" class="sm primary" onclick="addEventLog()">＋ 記一筆</button>
         </div>
         <div id="eventLogList"></div>
@@ -658,9 +676,10 @@
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
       <h2><span>新增同步矩陣節點</span><button class="sm" onclick="closeModal('syncModal')">✕</button></h2>
-      <div class="row-2">
-        <div class="form-group"><label>時間標籤</label><input type="text" id="syncTimeInput" placeholder="如：H+00m、H+1H" /></div>
+      <div class="row-3">
+        <div class="form-group"><label>時間標籤</label><input type="text" id="syncTimeInput" placeholder="如：H+00m" /></div>
         <div class="form-group"><label>負責部門</label><input type="text" id="syncDeptsInput" placeholder="如：S2, S3" /></div>
+        <div class="form-group"><label>負責人</label><input type="text" id="syncOwnerInput" placeholder="如：副排/參謀" /></div>
       </div>
       <div class="form-group"><label>同步行動內容</label><input type="text" id="syncTitleInput" placeholder="如：無人機監控 NAI-1 / 砲火就位" /></div>
       <div style="display:flex; gap:8px;">
@@ -758,6 +777,7 @@
     let mainTab = "f2t2ea";
     let viewMode = localStorage.getItem(VIEW_MODE_STORAGE) || "board";
     let filterMode = "all";
+    let logFilterMode = "all";
 
     let targets = [];
     let tocData = { status_summary: {}, sync_timeline: {}, dsm_triggers: {}, event_logs: {}, meta: {} };
@@ -770,6 +790,49 @@
     let tocRef = null;
     let isFirebaseReady = false;
     let isDbConnected = false;
+
+    function getTotalAmmoConsumed() {
+      return targets.reduce((sum, t) => sum + (t.weapon && Number(t.ammo) > 0 ? Number(t.ammo) : 0), 0);
+    }
+
+    function normalizeAmmoPerPct(val) {
+      const n = Number(val);
+      return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1;
+    }
+
+    function getSuggestedS4AmmoPct(basePct = 100, ammoPerPct = 1) {
+      const consumed = getTotalAmmoConsumed();
+      const perPct = normalizeAmmoPerPct(ammoPerPct);
+      const deduction = Math.floor(consumed / perPct);
+      const base = Math.max(0, Math.min(100, Number(basePct) || 100));
+      return Math.max(0, Math.min(100, base - deduction));
+    }
+
+    function refreshS4AmmoSuggestionUi() {
+      const input = document.getElementById("s4_ammo");
+      const perInput = document.getElementById("s4_ammo_per_pct");
+      const btn = document.getElementById("s4ApplyAmmoBtn");
+      if (!input || !btn) return;
+      const basePct = Number(input.value);
+      const perPct = normalizeAmmoPerPct(perInput?.value);
+      const suggested = getSuggestedS4AmmoPct(Number.isFinite(basePct) ? basePct : 100, perPct);
+      btn.textContent = `一鍵依消耗建議 (${suggested}%)`;
+    }
+
+    function applyAmmoSuggestionToS4() {
+      const input = document.getElementById("s4_ammo");
+      const perInput = document.getElementById("s4_ammo_per_pct");
+      if (!input) return;
+      const basePct = Number(input.value);
+      const perPct = normalizeAmmoPerPct(perInput?.value);
+      const suggested = getSuggestedS4AmmoPct(Number.isFinite(basePct) ? basePct : 100, perPct);
+      input.value = String(suggested);
+      document.getElementById("tocDeptAutoMode").value = "AUTO";
+      const hlInput = document.getElementById("tocDeptHeadline");
+      if (hlInput) delete hlInput.dataset.touched;
+      recalcTocPreview();
+      showToast(`已依每 ${perPct} 發扣 1% 建議更新彈藥為 ${suggested}%`);
+    }
 
     function switchMainTab(tab) {
       mainTab = tab;
@@ -804,14 +867,39 @@
         .catch(() => alert(text));
     }
 
+    function getDeptDisplayState(code) {
+      const summary = tocData.status_summary || {};
+      const autoS2 = getAutoS2Status();
+      let item = summary[code] || { light: "GREEN", headline: "尚未填報", sheet_summary: "", note: "" };
+      let isAuto = false;
+      if (code === "S2" && !item.manual_override) {
+        item = {
+          ...item,
+          light: autoS2.light,
+          headline: autoS2.headline,
+          sheet_summary: item.sheet?.mlcoa ? `MLCOA：${item.sheet.mlcoa}` : autoS2.sheetSummary
+        };
+        isAuto = true;
+      }
+      return { item, isAuto };
+    }
+
     function buildHandoverSummary() {
       const nowStr = new Date().toTimeString().slice(0, 8);
       const s6 = tocData?.status_summary?.S6 || {};
       const s6Sheet = s6.sheet || {};
       const pace = [s6Sheet.pace_p, s6Sheet.pace_a, s6Sheet.pace_c].filter(Boolean).join(" / ");
+      const jamSince = s6Sheet.jam_since ? `自 ${s6Sheet.jam_since} 起` : "";
+      const counter = s6Sheet.countermeasure ? `｜反制：${s6Sheet.countermeasure}` : "";
+      const affected = s6Sheet.affected_nets ? `｜受影響：${s6Sheet.affected_nets}` : "";
       const ewLine = s6Sheet.jamming
-        ? `干擾中（半徑 ${s6Sheet.jam_radius || "未填"}m）｜SOI ${s6Sheet.soi || "V1"}｜備援 ${s6Sheet.backup_net || "SOI-V2"}${pace ? "｜PACE:" + pace : ""}`
+        ? `干擾中（${jamSince || "時間未填"}、半徑 ${s6Sheet.jam_radius || "未填"}m）｜SOI ${s6Sheet.soi || "V1"}｜備援 ${s6Sheet.backup_net || "SOI-V2"}${affected}${counter}${pace ? "｜PACE:" + pace : ""}`
         : `正常（主網 ${s6Sheet.primary_net || "OK"}）｜SOI ${s6Sheet.soi || "V1"}${pace ? "｜PACE:" + pace : ""}`;
+
+      const abnormalDepts = DEPTS
+        .map(d => ({ d, ...getDeptDisplayState(d.code) }))
+        .filter(x => (x.item.light || "GREEN") !== "GREEN")
+        .map(x => `- ${x.d.code} ${LIGHT_TEXT[x.item.light]}：${x.item.headline || "異常"}${x.item.note ? "（" + x.item.note + "）" : ""}`);
 
       const dsmObj = tocData?.dsm_triggers || {};
       const triggeredDps = Object.keys(dsmObj)
@@ -827,14 +915,20 @@
       const recentLogs = Object.keys(logObj)
         .sort((a, b) => (logObj[b].time || 0) - (logObj[a].time || 0))
         .slice(0, 5)
-        .map(k => `- [${formatTime(logObj[k].time || Date.now())}] ${logObj[k].dept || "主控"}：${logObj[k].text || ""}`);
+        .map(k => {
+          const l = logObj[k];
+          const lvl = l.level === "urgent" ? "[重要]" : l.level === "todo" ? (l.resolved ? "[已處置]" : "[待辦]") : "[一般]";
+          return `- [${formatTime(l.time || Date.now())}] ${lvl} ${l.dept || "主控"}：${l.text || ""}`;
+        });
 
       return [
         `=== 交接班摘要 [${currentRoom}] @ ${nowStr} ===`,
         `【S6 EW 狀態】${ewLine}`,
+        `【S1～S6 異常警示 (${abnormalDepts.length})】`,
+        abnormalDepts.length ? abnormalDepts.join("\n") : "- 無（皆為正常）",
         `【已觸發 DP (${triggeredDps.length})】`,
         triggeredDps.length ? triggeredDps.join("\n") : "- 無",
-        `【未結案目標 (${openTargets.length})】`,
+        `【未結案目標 (${openTargets.length})｜累計消耗 ${getTotalAmmoConsumed()} 發】`,
         openTargets.length ? openTargets.join("\n") : "- 無",
         `【最新 5 筆戰情記事】`,
         recentLogs.length ? recentLogs.join("\n") : "- 無"
@@ -876,10 +970,18 @@
 
     function setFilterMode(mode) {
       filterMode = mode;
-      document.querySelectorAll(".pill-btn").forEach(btn => {
+      document.querySelectorAll(".pill-btn[data-filter]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.filter === mode);
       });
       render();
+    }
+
+    function setLogFilter(mode) {
+      logFilterMode = mode;
+      document.querySelectorAll(".pill-btn[data-log-filter]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.logFilter === mode);
+      });
+      renderToc();
     }
 
     function getFilteredTargets() {
@@ -1111,8 +1213,10 @@
       const text = document.getElementById("ewBannerText");
       if (s6.jamming) {
         const radius = s6.jam_radius ? `半徑 ${s6.jam_radius}m` : "";
-        const pace = [s6.pace_p, s6.pace_a, s6.pace_c].filter(Boolean).join(" / ");
-        text.textContent = `📡 電戰干擾中 ${radius ? "（" + radius + "）" : ""}｜改切備援：${s6.backup_net || "SOI-V2"}${pace ? "｜PACE：" + pace : ""}`;
+        const since = s6.jam_since ? `起 ${s6.jam_since}` : "";
+        const counter = s6.countermeasure ? `反制:${s6.countermeasure}` : "";
+        const pace = [s6.pace_p, s6.pace_a, s6.pace_c].filter(Boolean).join("/");
+        text.textContent = `📡 電戰干擾中 ${[since, radius].filter(Boolean).join("、")}｜備援：${s6.backup_net || "SOI-V2"}${counter ? "｜" + counter : ""}${pace ? "｜PACE：" + pace : ""}`;
         el.classList.add("show");
       } else {
         el.classList.remove("show");
@@ -1161,7 +1265,10 @@
         const vals = [Number(s.ammo_pct ?? 100), Number(s.fuel_pct ?? 100), Number(s.food_pct ?? 100), Number(s.ready_pct ?? 100)];
         const minPct = Math.min(...vals);
         const light = minPct < 30 ? "RED" : minPct < 50 ? "YELLOW" : "GREEN";
-        return { light, headline: `最低妥善 ${minPct}%（彈${s.ammo_pct ?? 100}%/油${s.fuel_pct ?? 100}%）`, summary: `ASP/ATP：${s.asp_loc || "未設"}` };
+        const consumed = getTotalAmmoConsumed();
+        const perPct = normalizeAmmoPerPct(s.ammo_per_pct ?? 1);
+        const suggestedAmmo = getSuggestedS4AmmoPct(s.ammo_pct ?? 100, perPct);
+        return { light, headline: `最低妥善 ${minPct}%（彈${s.ammo_pct ?? 100}%/油${s.fuel_pct ?? 100}%）`, summary: `ASP/ATP：${s.asp_loc || "未設"} · 消耗 ${consumed} 發（${perPct}發/1%→建議 ${suggestedAmmo}%）` };
       }
       if (code === "S5") {
         const civ = s.civil_status || "CLEAR";
@@ -1173,7 +1280,7 @@
         const jam = Boolean(s.jamming);
         const light = pri === "DOWN" ? "RED" : (jam || pri === "DEGRADED") ? "YELLOW" : "GREEN";
         const pace = [s.pace_p, s.pace_a, s.pace_c].filter(Boolean).join("/");
-        return { light, headline: `主網 ${pri}${jam ? " / 電戰干擾" : ""}`, summary: `SOI：${s.soi || "V1"}${pace ? " · PACE:" + pace : ""}` };
+        return { light, headline: `主網 ${pri}${jam ? " / 電戰干擾" : ""}`, summary: `${s.jam_since ? "起" + s.jam_since + " · " : ""}SOI：${s.soi || "V1"}${pace ? " · PACE:" + pace : ""}` };
       }
       return { light: "GREEN", headline: "已更新", summary: "" };
     }
@@ -1219,10 +1326,18 @@
             </select></div>
           </div>`;
       } else if (code === "S4") {
+        const consumed = getTotalAmmoConsumed();
+        const baseAmmo = sheet.ammo_pct ?? 100;
+        const perPct = normalizeAmmoPerPct(sheet.ammo_per_pct ?? 1);
+        const suggestedAmmo = getSuggestedS4AmmoPct(baseAmmo, perPct);
         wrap.innerHTML = `
-          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;">S4 補給現量與妥善表 (%)</div>
-          <div class="row-2">
-            <div><label>彈藥 %</label><input type="number" min="0" max="100" id="s4_ammo" value="${sheet.ammo_pct ?? 85}" oninput="recalcTocPreview()" /></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <span style="font-size:12px;font-weight:700;color:var(--accent);">S4 補給現量與妥善表 (%) · 消耗 ${consumed} 發</span>
+            <button type="button" class="sm info" id="s4ApplyAmmoBtn" onclick="applyAmmoSuggestionToS4()">一鍵依消耗建議 (${suggestedAmmo}%)</button>
+          </div>
+          <div class="row-3">
+            <div><label>彈藥 %</label><input type="number" min="0" max="100" id="s4_ammo" value="${baseAmmo}" oninput="refreshS4AmmoSuggestionUi();recalcTocPreview()" /></div>
+            <div><label>每幾發扣 1%</label><input type="number" min="1" max="500" id="s4_ammo_per_pct" value="${perPct}" oninput="refreshS4AmmoSuggestionUi();recalcTocPreview()" /></div>
             <div><label>油料 %</label><input type="number" min="0" max="100" id="s4_fuel" value="${sheet.fuel_pct ?? 80}" oninput="recalcTocPreview()" /></div>
           </div>
           <div class="row-2" style="margin-top:6px;">
@@ -1258,9 +1373,14 @@
             <div><label>PACE-A</label><input type="text" id="s6_a" value="${sheet.pace_a || "UHF-2"}" /></div>
             <div><label>PACE-C</label><input type="text" id="s6_c" value="${sheet.pace_c || "信號彈"}" /></div>
           </div>
-          <div class="row-2" style="margin-top:6px;">
+          <div class="row-3" style="margin-top:6px;">
+            <div><label>干擾起算</label><input type="text" id="s6_since" value="${sheet.jam_since || ""}" placeholder="如：21:15" /></div>
             <div><label>干擾半徑 (m)</label><input type="number" id="s6_rad" value="${sheet.jam_radius || ""}" placeholder="例：1145" /></div>
             <label class="rec-check" style="margin-top:18px;"><input type="checkbox" id="s6_jam" ${sheet.jamming?"checked":""} onchange="recalcTocPreview()" /><span>遭電戰干擾</span></label>
+          </div>
+          <div class="row-2" style="margin-top:6px;">
+            <div><label>受影響頻道/組別</label><input type="text" id="s6_aff" value="${sheet.affected_nets || ""}" placeholder="例：UAV-2、砲排網" /></div>
+            <div><label>反制/跳頻措施</label><input type="text" id="s6_cnt" value="${sheet.countermeasure || ""}" placeholder="例：已切 FHSS/有線" /></div>
           </div>
           <div style="margin-top:6px;"><label>現行 SOI/頻率代號</label><input type="text" id="s6_soi" value="${sheet.soi || "SOI-V1"}" /></div>`;
       }
@@ -1288,6 +1408,7 @@
       };
       if (code === "S4") return {
         ammo_pct: Number(document.getElementById("s4_ammo")?.value) || 0,
+        ammo_per_pct: normalizeAmmoPerPct(document.getElementById("s4_ammo_per_pct")?.value),
         fuel_pct: Number(document.getElementById("s4_fuel")?.value) || 0,
         food_pct: Number(document.getElementById("s4_food")?.value) || 0,
         ready_pct: Number(document.getElementById("s4_ready")?.value) || 0,
@@ -1298,16 +1419,23 @@
         civil_status: document.getElementById("s5_civ")?.value || "CLEAR",
         infra_note: (document.getElementById("s5_infra")?.value || "").trim()
       };
-      if (code === "S6") return {
-        primary_net: document.getElementById("s6_pri")?.value || "OK",
-        backup_net: (document.getElementById("s6_bak")?.value || "").trim(),
-        pace_p: (document.getElementById("s6_p")?.value || "").trim(),
-        pace_a: (document.getElementById("s6_a")?.value || "").trim(),
-        pace_c: (document.getElementById("s6_c")?.value || "").trim(),
-        jam_radius: (document.getElementById("s6_rad")?.value || "").trim(),
-        soi: (document.getElementById("s6_soi")?.value || "").trim(),
-        jamming: Boolean(document.getElementById("s6_jam")?.checked)
-      };
+      if (code === "S6") {
+        const jamming = Boolean(document.getElementById("s6_jam")?.checked);
+        const jamSinceRaw = (document.getElementById("s6_since")?.value || "").trim();
+        return {
+          primary_net: document.getElementById("s6_pri")?.value || "OK",
+          backup_net: (document.getElementById("s6_bak")?.value || "").trim(),
+          pace_p: (document.getElementById("s6_p")?.value || "").trim(),
+          pace_a: (document.getElementById("s6_a")?.value || "").trim(),
+          pace_c: (document.getElementById("s6_c")?.value || "").trim(),
+          jam_since: jamming ? (jamSinceRaw || new Date().toTimeString().slice(0, 5)) : jamSinceRaw,
+          jam_radius: (document.getElementById("s6_rad")?.value || "").trim(),
+          affected_nets: (document.getElementById("s6_aff")?.value || "").trim(),
+          countermeasure: (document.getElementById("s6_cnt")?.value || "").trim(),
+          soi: (document.getElementById("s6_soi")?.value || "").trim(),
+          jamming
+        };
+      }
       return {};
     }
 
@@ -1370,21 +1498,35 @@
       showToast(`${code} 掛表已同步`);
     }
 
-    function addEventLog() {
-      const dept = document.getElementById("logDeptSelect").value;
-      const input = document.getElementById("logInput");
-      const text = input.value.trim();
-      if (!text) return showToast("請輸入戰情記事");
-      const id = "log_" + Date.now();
-      const payload = { time: Date.now(), dept, text };
+    function writeEventLog(dept, text, level = "normal") {
+      const id = "log_" + Date.now() + "_" + Math.floor(Math.random() * 99);
+      const payload = { time: Date.now(), dept, text, level, resolved: false };
       if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/event_logs/${id}`).set(payload);
       else {
         tocData.event_logs = { ...(tocData.event_logs || {}), [id]: payload };
         localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
         renderToc();
       }
+    }
+
+    function addEventLog() {
+      const dept = document.getElementById("logDeptSelect").value;
+      const level = document.getElementById("logLevelSelect").value || "normal";
+      const input = document.getElementById("logInput");
+      const text = input.value.trim();
+      if (!text) return showToast("請輸入戰情記事");
+      writeEventLog(dept, text, level);
       input.value = "";
       showToast("已記入戰情記事簿");
+    }
+
+    function toggleEventLogResolved(id, resolved) {
+      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/event_logs/${id}/resolved`).set(resolved);
+      else if (tocData.event_logs?.[id]) {
+        tocData.event_logs[id].resolved = resolved;
+        localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
+        renderToc();
+      }
     }
 
     function deleteEventLog(id) {
@@ -1399,17 +1541,10 @@
     }
 
     function renderToc() {
-      const summary = tocData.status_summary || {};
       const grid = document.getElementById("tocGrid");
-      const autoS2 = getAutoS2Status();
 
       grid.innerHTML = DEPTS.map(d => {
-        let item = summary[d.code] || { light: "GREEN", headline: "尚未填報", sheet_summary: "", note: "" };
-        let isAuto = false;
-        if (d.code === "S2" && !item.manual_override) {
-          item = { ...item, light: autoS2.light, headline: autoS2.headline, sheet_summary: item.sheet?.mlcoa ? `MLCOA：${item.sheet.mlcoa}` : autoS2.sheetSummary };
-          isAuto = true;
-        }
+        const { item, isAuto } = getDeptDisplayState(d.code);
         const color = LIGHT_COLOR[item.light] || LIGHT_COLOR.GREEN;
         const timeStr = item.updated_at ? formatTime(item.updated_at) : (isAuto ? "自動連動" : "—");
         return `
@@ -1425,28 +1560,46 @@
       }).join("");
 
       const logObj = tocData.event_logs || {};
-      const logKeys = Object.keys(logObj).sort((a, b) => (logObj[b].time || 0) - (logObj[a].time || 0));
+      const logKeys = Object.keys(logObj)
+        .sort((a, b) => (logObj[b].time || 0) - (logObj[a].time || 0))
+        .filter(k => {
+          const l = logObj[k];
+          if (logFilterMode === "open_todo") return l.level === "todo" && !l.resolved;
+          if (logFilterMode === "urgent") return l.level === "urgent";
+          return true;
+        });
+
       document.getElementById("eventLogList").innerHTML = logKeys.length
         ? logKeys.slice(0, 30).map(k => {
             const l = logObj[k];
-            return `<div class="log-row">
-              <div><span class="log-time">[${formatTime(l.time || Date.now())}] ${l.dept || "主控"}</span> — ${l.text || ""}</div>
-              <button type="button" class="sm danger" onclick="deleteEventLog('${k}')">刪</button>
+            const lvl = l.level || "normal";
+            const lvlLabel = lvl === "urgent" ? "重要" : lvl === "todo" ? "待辦" : "一般";
+            return `<div class="log-row level-${lvl} ${l.resolved ? "resolved" : ""}">
+              <div style="flex:1;">
+                <span class="log-time">[${formatTime(l.time || Date.now())}] ${l.dept || "主控"}</span>
+                <span class="log-tag ${lvl}">${lvlLabel}</span>
+                <span>${l.text || ""}</span>
+              </div>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                ${lvl === "todo" ? `<button type="button" class="sm ${l.resolved ? "" : "primary"}" onclick="toggleEventLogResolved('${k}', ${!l.resolved})">${l.resolved ? "重開" : "已處置"}</button>` : ""}
+                <button type="button" class="sm danger" onclick="deleteEventLog('${k}')">刪</button>
+              </div>
             </div>`;
           }).join("")
-        : `<div class="note-hint">尚無戰情記事，可用於記錄敵俘、油料異常或交接班重點。</div>`;
+        : `<div class="note-hint">尚無符合篩選的戰情記事。</div>`;
 
       const syncObj = tocData.sync_timeline || {};
       const syncKeys = Object.keys(syncObj).sort((a, b) => (syncObj[a].createdAt || 0) - (syncObj[b].createdAt || 0));
       document.getElementById("syncTimelineList").innerHTML = syncKeys.length
         ? syncKeys.map(k => {
             const it = syncObj[k];
+            const doneTime = it.doneAt ? ` · 完成 ${formatTime(it.doneAt)}` : "";
             return `
               <div class="sync-item ${it.done ? "done" : ""}">
                 <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleSyncDone('${k}', this.checked)" />
                 <div style="flex:1;">
-                  <div style="font-size:12px; font-weight:700; color:var(--info);">${it.timeLabel || "H+00"} · ${it.depts || "S3"}</div>
-                  <div style="font-size:13px;">${it.title || ""}</div>
+                  <div style="font-size:12px; font-weight:700; color:var(--info);">${it.timeLabel || "H+00"} · ${it.depts || "S3"}${it.owner ? " · 負責：" + it.owner : ""}${doneTime}</div>
+                  <div class="sync-title" style="font-size:13px;">${it.title || ""}</div>
                 </div>
                 <button type="button" class="sm danger" onclick="deleteSyncItem('${k}')">刪</button>
               </div>`;
@@ -1468,6 +1621,7 @@
                 <div class="dsm-meta">
                   <div><strong>If 條件：</strong>${dp.condition || "—"}</div>
                   <div><strong>Then 預案：</strong>${dp.action || "—"}</div>
+                  ${dp.triggeredAt ? `<div><strong>觸發時間：</strong>${formatTime(dp.triggeredAt)}</div>` : ""}
                 </div>
                 <div style="display:flex; gap:6px; margin-top:6px;">
                   ${isTrig
@@ -1483,6 +1637,7 @@
     function openSyncModal() {
       document.getElementById("syncTimeInput").value = "H+00m";
       document.getElementById("syncDeptsInput").value = "S3";
+      document.getElementById("syncOwnerInput").value = "";
       document.getElementById("syncTitleInput").value = "";
       openModal("syncModal");
     }
@@ -1493,15 +1648,22 @@
       const payload = {
         timeLabel: document.getElementById("syncTimeInput").value.trim() || "H+00m",
         depts: document.getElementById("syncDeptsInput").value.trim() || "S3",
-        title, done: false, createdAt: Date.now()
+        owner: document.getElementById("syncOwnerInput").value.trim(),
+        title, done: false, doneAt: null, createdAt: Date.now()
       };
       if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/sync_timeline/${id}`).set(payload);
       else { tocData.sync_timeline = { ...(tocData.sync_timeline || {}), [id]: payload }; renderToc(); }
       closeModal("syncModal");
     }
     function toggleSyncDone(id, done) {
-      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/sync_timeline/${id}/done`).set(done);
-      else if (tocData.sync_timeline?.[id]) { tocData.sync_timeline[id].done = done; renderToc(); }
+      const doneAt = done ? Date.now() : null;
+      if (isFirebaseReady && isDbConnected) {
+        db.ref(`rooms/${currentRoom}/toc/sync_timeline/${id}`).update({ done, doneAt });
+      } else if (tocData.sync_timeline?.[id]) {
+        tocData.sync_timeline[id].done = done;
+        tocData.sync_timeline[id].doneAt = doneAt;
+        renderToc();
+      }
     }
     function deleteSyncItem(id) {
       if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/sync_timeline/${id}`).remove();
@@ -1523,7 +1685,7 @@
       const payload = {
         code, area: document.getElementById("dsmAreaInput").value.trim(),
         condition, action: document.getElementById("dsmActionInput").value.trim(),
-        status: "ARMED", createdAt: Date.now()
+        status: "ARMED", triggeredAt: null, createdAt: Date.now()
       };
       if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/dsm_triggers/${id}`).set(payload);
       else { tocData.dsm_triggers = { ...(tocData.dsm_triggers || {}), [id]: payload }; renderToc(); }
@@ -1533,20 +1695,24 @@
       const dp = tocData.dsm_triggers?.[id];
       if (!dp) return;
       if (!confirm(`確定觸發【${dp.code}】並向全頻道發送紅色警報橫幅？`)) return;
+      const now = Date.now();
       const bannerText = `${dp.code} 已觸發：${dp.condition} → ${dp.action || "請依預案處置"}`;
+      const logText = `觸發 ${dp.code}（${dp.area || "無區域"}）：${dp.condition} → ${dp.action || "依預案處置"}`;
       if (isFirebaseReady && isDbConnected) {
-        db.ref(`rooms/${currentRoom}/toc/dsm_triggers/${id}/status`).set("TRIGGERED");
+        db.ref(`rooms/${currentRoom}/toc/dsm_triggers/${id}`).update({ status: "TRIGGERED", triggeredAt: now });
         db.ref(`rooms/${currentRoom}/toc/meta/active_banner`).set(bannerText);
       } else {
         dp.status = "TRIGGERED";
+        dp.triggeredAt = now;
         tocData.meta = { ...(tocData.meta || {}), active_banner: bannerText };
         renderGlobalBanner();
         renderToc();
       }
-      showToast("已觸發 DSM 警報");
+      writeEventLog("S3", logText, "urgent");
+      showToast("已觸發 DSM 警報並寫入記事簿");
     }
     function resetDsm(id) {
-      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/dsm_triggers/${id}/status`).set("ARMED");
+      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/dsm_triggers/${id}`).update({ status: "ARMED" });
       else if (tocData.dsm_triggers?.[id]) { tocData.dsm_triggers[id].status = "ARMED"; renderToc(); }
     }
     function deleteDsmItem(id) {
@@ -2308,7 +2474,7 @@
           <div class="timeline">${tl}</div>
           ${bda}
           <div class="card-actions">
-            <button class="primary grow" ${t.stageIndex >= STAGES.length - 1 ? "disabled" : ""} onclick="advanceStage(${t.id})">${t.stageIndex < STAGES.length - 1 ? "推進 → " + STAGES[t.stageIndex + 1].key : "已結案"}</button>
+            <button class="primary grow" ${t.stageIndex >= STAGES.length - 1 ? "disabled" : ""} onclick="advanceStage(${t.id})">${t.stageIndex < STAGES.length - 1 ? "→ " + STAGES[t.stageIndex + 1].key : "已結案"}</button>
             <button class="warning" onclick="openFsccModal(${t.id})">火協</button>
             <button class="info" onclick="openFoModal(${t.id})">FO 修正</button>
             <button class="sm" onclick="copyCffText(${t.id})">複製話術</button>
