@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>F2T2EA + S1-S6 指揮所整合版</title>
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%253E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22F2T2EA%20%E6%93%8A%E6%AE%BA%E9%8F%88%E6%88%B0%E8%A1%93%E8%BF%BD%E8%B9%A4%22%2C%22short_name%22%3A%22F2T2EA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f1419%22%2C%22theme_color%22%3A%22%230f1419%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2720%27%2520fill%3D%27%230f1419%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520stroke%3D%27%2322c55e%27%2520stroke-width%3D%275%27%2520fill%3D%27none%27%2F%3E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2728%27%2520fill%3D%27%23ef4444%27%2F%3E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -30,14 +30,14 @@
       position: sticky; top: 0; z-index: 20;
       background: rgba(15, 20, 25, 0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warning); }
     .dot.online { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .dot.pending { background: var(--warning); box-shadow: 0 0 8px var(--warning); }
     .dot.offline { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
-    .header-actions { display: flex; gap: 6px; }
+    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     button {
       border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px;
       font-size: 12px; font-weight: 600; cursor: pointer;
@@ -57,6 +57,14 @@
       position: sticky; top: 49px; z-index: 19;
     }
     .global-banner.show { display: flex; }
+    .ew-banner {
+      display: none; background: #92400e; color: #fef3c7; border-bottom: 1px solid #f59e0b;
+      font-size: 12px; font-weight: 700; padding: 8px 14px;
+      justify-content: space-between; align-items: center; gap: 10px;
+      position: sticky; top: 49px; z-index: 18;
+    }
+    .ew-banner.show { display: flex; }
+    .global-banner.show + .ew-banner.show { top: 89px; }
 
     .main-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
@@ -140,6 +148,10 @@
     .board-card-sub { font-size: 11px; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
     .board-card-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
+    .toc-toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
     .toc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     .toc-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -167,6 +179,13 @@
     }
     .dsm-card.triggered { border-color: var(--danger); border-left-color: var(--danger); background: rgba(239,68,68,0.1); }
     .dsm-meta { font-size: 11px; color: var(--muted); margin: 4px 0; line-height: 1.45; }
+
+    .log-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 6px; font-size: 12px;
+    }
+    .log-time { font-family: ui-monospace, monospace; color: var(--info); font-weight: 700; font-size: 11px; }
 
     .target-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -254,7 +273,7 @@
     .modal h2 { margin: 0 0 12px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
     .form-group { margin-bottom: 10px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-    input, select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+    input, select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: inherit; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .fab {
@@ -277,6 +296,7 @@
   <header>
     <div class="brand"><span class="dot offline" id="connDot"></span> F2T2EA / TOC</div>
     <div class="header-actions">
+      <button class="sm" onclick="openCipherModal()">🔐 代號/密語</button>
       <button class="sm info" onclick="loadSampleData()">範例</button>
       <button class="sm" onclick="exportAAR()">戰報</button>
       <button class="sm" onclick="exportJSON()">JSON</button>
@@ -286,6 +306,11 @@
   <div class="global-banner" id="globalBanner">
     <span id="globalBannerText">🚨 警報</span>
     <button class="sm" style="background:rgba(0,0,0,0.3); color:#fff; border-color:rgba(255,255,255,0.4);" onclick="clearTocBanner()">解除橫幅</button>
+  </div>
+
+  <div class="ew-banner" id="ewBanner">
+    <span id="ewBannerText">📡 電戰干擾 (EW) 警示</span>
+    <button class="sm" style="background:rgba(0,0,0,0.3); color:#fef3c7; border-color:rgba(254,243,199,0.5);" onclick="openTocDeptModal('S6')">查看 S6</button>
   </div>
 
   <div class="main-tabs">
@@ -346,7 +371,28 @@
     </div>
 
     <div id="tocSection" style="display:none;" class="narrow-bar">
+      <div class="toc-toolbar">
+        <span style="font-size:13px; font-weight:800; color:var(--muted);">S1～S6 部門掛表</span>
+        <button type="button" class="sm info" onclick="copyHandoverSummary()">📋 一鍵複製交接班摘要</button>
+      </div>
       <div class="toc-grid" id="tocGrid"></div>
+
+      <div class="toc-section">
+        <div class="toc-section-title">
+          <span>📝 戰情記事簿 (Event Log / 交接班)</span>
+          <button type="button" class="sm danger" onclick="clearEventLogs()">清空</button>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+          <select id="logDeptSelect" style="width:auto; padding:6px 8px; font-size:12px;">
+            <option value="主控">主控</option>
+            <option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option>
+            <option value="S4">S4</option><option value="S5">S5</option><option value="S6">S6</option>
+          </select>
+          <input type="text" id="logInput" style="flex:1; min-width:160px; padding:6px 10px; font-size:13px;" placeholder="例：捕獲敵情人員、某排油料低於 40%" onkeydown="if(event.key==='Enter')addEventLog()" />
+          <button type="button" class="sm primary" onclick="addEventLog()">＋ 記一筆</button>
+        </div>
+        <div id="eventLogList"></div>
+      </div>
 
       <div class="toc-section">
         <div class="toc-section-title">
@@ -592,6 +638,22 @@
     </div>
   </div>
 
+  <!-- 密語／代號速查 Modal（純本機） -->
+  <div class="modal-backdrop" id="cipherModal">
+    <div class="modal">
+      <h2><span>🔐 密語 / 代號速查（僅存本機）</span><button class="sm" onclick="closeModal('cipherModal')">✕</button></h2>
+      <div class="note-hint" style="margin-bottom:8px;">不會上傳至 Firebase 或 GitHub，適合演訓期間本機速查。</div>
+      <div class="form-group">
+        <label>呼叫代號 / 頻率 / 九宮格對照</label>
+        <textarea id="cipherNotesInput" rows="8" placeholder="例：&#10;主控：雷霆&#10;砲排：鐵鎚&#10;A1=01, A2=02, B5=14&#10;撤退密語：白雲"></textarea>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="primary" style="flex:1;" onclick="saveCipherNotes()">儲存至本機</button>
+        <button onclick="closeModal('cipherModal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 同步時間軸節點 -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
@@ -698,7 +760,7 @@
     let filterMode = "all";
 
     let targets = [];
-    let tocData = { status_summary: {}, sync_timeline: {}, dsm_triggers: {}, meta: {} };
+    let tocData = { status_summary: {}, sync_timeline: {}, dsm_triggers: {}, event_logs: {}, meta: {} };
     let tempMedia = [];
     let tempRecognition = null;
     let tempIntersection = null;
@@ -721,6 +783,80 @@
 
     function isArtilleryWeapon(weapon = "") {
       return /砲|迫擊砲|HIMARS|GMLRS|MLRS|SPG|PLZ|155mm|120mm|105mm|203mm/i.test(weapon);
+    }
+
+    function buildCffText(t) {
+      const model = (t.recognition?.candidates?.[0] || t.recognition?.modelGuess || t.equipment || "未分類");
+      const weapon = t.weapon || "待火協指派";
+      const ammo = t.ammo ? `${t.ammo}發` : "待定";
+      const threat = t.recognition?.threatHint || "";
+      const lastFo = (t.corrections || []).slice(-1)[0];
+      const foStr = lastFo ? `｜最新修正 ${lastFo.dir}` : "";
+      return `【火力申請/回報】${t.callsign}（${t.priority}優）｜座標 ${t.coords || "無"}｜型號 ${model}｜手段 ${weapon} ${ammo}${foStr}${threat ? "｜警戒 " + threat : ""}`;
+    }
+
+    function copyCffText(id) {
+      const t = targets.find(x => x.id === id);
+      if (!t) return;
+      const text = buildCffText(t);
+      navigator.clipboard.writeText(text)
+        .then(() => showToast(`已複製 ${t.callsign} 標準話術`))
+        .catch(() => alert(text));
+    }
+
+    function buildHandoverSummary() {
+      const nowStr = new Date().toTimeString().slice(0, 8);
+      const s6 = tocData?.status_summary?.S6 || {};
+      const s6Sheet = s6.sheet || {};
+      const pace = [s6Sheet.pace_p, s6Sheet.pace_a, s6Sheet.pace_c].filter(Boolean).join(" / ");
+      const ewLine = s6Sheet.jamming
+        ? `干擾中（半徑 ${s6Sheet.jam_radius || "未填"}m）｜SOI ${s6Sheet.soi || "V1"}｜備援 ${s6Sheet.backup_net || "SOI-V2"}${pace ? "｜PACE:" + pace : ""}`
+        : `正常（主網 ${s6Sheet.primary_net || "OK"}）｜SOI ${s6Sheet.soi || "V1"}${pace ? "｜PACE:" + pace : ""}`;
+
+      const dsmObj = tocData?.dsm_triggers || {};
+      const triggeredDps = Object.keys(dsmObj)
+        .map(k => dsmObj[k])
+        .filter(dp => dp.status === "TRIGGERED")
+        .map(dp => `- ${dp.code || "DP"}（${dp.area || "無區域"}）：${dp.condition || ""} → ${dp.action || ""}`);
+
+      const openTargets = targets
+        .filter(t => (t.stageIndex || 0) < STAGES.length - 1)
+        .map(t => `- [${t.callsign}] ${STAGES[t.stageIndex || 0]?.key || "F1"}｜${t.priority}優｜${t.coords || "無座標"}｜${t.weapon || "未指派"}(${t.ammo || 0}發)`);
+
+      const logObj = tocData?.event_logs || {};
+      const recentLogs = Object.keys(logObj)
+        .sort((a, b) => (logObj[b].time || 0) - (logObj[a].time || 0))
+        .slice(0, 5)
+        .map(k => `- [${formatTime(logObj[k].time || Date.now())}] ${logObj[k].dept || "主控"}：${logObj[k].text || ""}`);
+
+      return [
+        `=== 交接班摘要 [${currentRoom}] @ ${nowStr} ===`,
+        `【S6 EW 狀態】${ewLine}`,
+        `【已觸發 DP (${triggeredDps.length})】`,
+        triggeredDps.length ? triggeredDps.join("\n") : "- 無",
+        `【未結案目標 (${openTargets.length})】`,
+        openTargets.length ? openTargets.join("\n") : "- 無",
+        `【最新 5 筆戰情記事】`,
+        recentLogs.length ? recentLogs.join("\n") : "- 無"
+      ].join("\n");
+    }
+
+    function copyHandoverSummary() {
+      const text = buildHandoverSummary();
+      navigator.clipboard.writeText(text)
+        .then(() => showToast("已複製交接班摘要"))
+        .catch(() => alert(text));
+    }
+
+    function cipherKey() { return `f2t2ea_cipher_${currentRoom}`; }
+    function openCipherModal() {
+      document.getElementById("cipherNotesInput").value = localStorage.getItem(cipherKey()) || "";
+      openModal("cipherModal");
+    }
+    function saveCipherNotes() {
+      localStorage.setItem(cipherKey(), document.getElementById("cipherNotesInput").value || "");
+      closeModal("cipherModal");
+      showToast("已儲存代號/密語至本機");
     }
 
     function syncViewButtons() {
@@ -885,7 +1021,9 @@
       const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("填入你的");
       if (!configured) {
         targets = JSON.parse(localStorage.getItem(fallbackKey()) || "[]");
-        tocData = JSON.parse(localStorage.getItem(tocFallbackKey()) || '{"status_summary":{},"sync_timeline":{},"dsm_triggers":{},"meta":{}}');
+        tocData = JSON.parse(localStorage.getItem(tocFallbackKey()) || '{"status_summary":{},"sync_timeline":{},"dsm_triggers":{},"event_logs":{},"meta":{}}');
+        renderGlobalBanner();
+        renderEwBanner();
         refreshSyncUI();
         render();
         renderToc();
@@ -927,9 +1065,10 @@
 
       tocRef = db.ref(`rooms/${currentRoom}/toc`);
       tocRef.on("value", snap => {
-        tocData = snap.val() || { status_summary: {}, sync_timeline: {}, dsm_triggers: {}, meta: {} };
+        tocData = snap.val() || { status_summary: {}, sync_timeline: {}, dsm_triggers: {}, event_logs: {}, meta: {} };
         localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
         renderGlobalBanner();
+        renderEwBanner();
         renderToc();
       });
     }
@@ -944,7 +1083,9 @@
         flushPendingQueue();
       } else {
         targets = JSON.parse(localStorage.getItem(fallbackKey()) || "[]");
-        tocData = JSON.parse(localStorage.getItem(tocFallbackKey()) || '{"status_summary":{},"sync_timeline":{},"dsm_triggers":{},"meta":{}}');
+        tocData = JSON.parse(localStorage.getItem(tocFallbackKey()) || '{"status_summary":{},"sync_timeline":{},"dsm_triggers":{},"event_logs":{},"meta":{}}');
+        renderGlobalBanner();
+        renderEwBanner();
         refreshSyncUI();
         render();
         renderToc();
@@ -952,13 +1093,26 @@
       showToast(`已切換頻道：${currentRoom}`);
     }
 
-    // ==================== S1~S6 專屬掛表與自動算燈號 ====================
     function renderGlobalBanner() {
       const msg = tocData?.meta?.active_banner || "";
       const el = document.getElementById("globalBanner");
       const text = document.getElementById("globalBannerText");
       if (msg) {
         text.textContent = `🚨 ${msg}`;
+        el.classList.add("show");
+      } else {
+        el.classList.remove("show");
+      }
+    }
+
+    function renderEwBanner() {
+      const s6 = tocData?.status_summary?.S6?.sheet || {};
+      const el = document.getElementById("ewBanner");
+      const text = document.getElementById("ewBannerText");
+      if (s6.jamming) {
+        const radius = s6.jam_radius ? `半徑 ${s6.jam_radius}m` : "";
+        const pace = [s6.pace_p, s6.pace_a, s6.pace_c].filter(Boolean).join(" / ");
+        text.textContent = `📡 電戰干擾中 ${radius ? "（" + radius + "）" : ""}｜改切備援：${s6.backup_net || "SOI-V2"}${pace ? "｜PACE：" + pace : ""}`;
         el.classList.add("show");
       } else {
         el.classList.remove("show");
@@ -1018,7 +1172,8 @@
         const pri = s.primary_net || "OK";
         const jam = Boolean(s.jamming);
         const light = pri === "DOWN" ? "RED" : (jam || pri === "DEGRADED") ? "YELLOW" : "GREEN";
-        return { light, headline: `主網 ${pri}${jam ? " / 電戰干擾" : ""}`, summary: `SOI：${s.soi || "V1"} · 備援：${s.backup_net || "待命"}` };
+        const pace = [s.pace_p, s.pace_a, s.pace_c].filter(Boolean).join("/");
+        return { light, headline: `主網 ${pri}${jam ? " / 電戰干擾" : ""}`, summary: `SOI：${s.soi || "V1"}${pace ? " · PACE:" + pace : ""}` };
       }
       return { light: "GREEN", headline: "已更新", summary: "" };
     }
@@ -1089,19 +1244,25 @@
           <div style="margin-top:6px;"><label>基礎設施/協調</label><input type="text" id="s5_infra" value="${sheet.infra_note || ""}" placeholder="例：已協調地方封路" /></div>`;
       } else if (code === "S6") {
         wrap.innerHTML = `
-          <div style="font-size:12px;font-weight:700;color:var(--info);margin-bottom:6px;">S6 通聯與電戰掛表</div>
+          <div style="font-size:12px;font-weight:700;color:var(--info);margin-bottom:6px;">S6 通聯、PACE 與電戰掛表</div>
           <div class="row-2">
             <div><label>主網狀態</label><select id="s6_pri" onchange="recalcTocPreview()">
               <option value="OK" ${(sheet.primary_net||"OK")==="OK"?"selected":""}>正常</option>
               <option value="DEGRADED" ${sheet.primary_net==="DEGRADED"?"selected":""}>不穩/降級</option>
               <option value="DOWN" ${sheet.primary_net==="DOWN"?"selected":""}>中斷</option>
             </select></div>
-            <div><label>備援網</label><input type="text" id="s6_bak" value="${sheet.backup_net || "待命"}" placeholder="待命 / 已啟用" /></div>
+            <div><label>備援網</label><input type="text" id="s6_bak" value="${sheet.backup_net || "SOI-V2"}" placeholder="SOI-V2 / 已啟用" /></div>
+          </div>
+          <div class="row-3" style="margin-top:6px;">
+            <div><label>PACE-P</label><input type="text" id="s6_p" value="${sheet.pace_p || "VHF-1"}" /></div>
+            <div><label>PACE-A</label><input type="text" id="s6_a" value="${sheet.pace_a || "UHF-2"}" /></div>
+            <div><label>PACE-C</label><input type="text" id="s6_c" value="${sheet.pace_c || "信號彈"}" /></div>
           </div>
           <div class="row-2" style="margin-top:6px;">
-            <div><label>現行 SOI/頻率</label><input type="text" id="s6_soi" value="${sheet.soi || "SOI-V1"}" /></div>
+            <div><label>干擾半徑 (m)</label><input type="number" id="s6_rad" value="${sheet.jam_radius || ""}" placeholder="例：1145" /></div>
             <label class="rec-check" style="margin-top:18px;"><input type="checkbox" id="s6_jam" ${sheet.jamming?"checked":""} onchange="recalcTocPreview()" /><span>遭電戰干擾</span></label>
-          </div>`;
+          </div>
+          <div style="margin-top:6px;"><label>現行 SOI/頻率代號</label><input type="text" id="s6_soi" value="${sheet.soi || "SOI-V1"}" /></div>`;
       }
     }
 
@@ -1140,6 +1301,10 @@
       if (code === "S6") return {
         primary_net: document.getElementById("s6_pri")?.value || "OK",
         backup_net: (document.getElementById("s6_bak")?.value || "").trim(),
+        pace_p: (document.getElementById("s6_p")?.value || "").trim(),
+        pace_a: (document.getElementById("s6_a")?.value || "").trim(),
+        pace_c: (document.getElementById("s6_c")?.value || "").trim(),
+        jam_radius: (document.getElementById("s6_rad")?.value || "").trim(),
         soi: (document.getElementById("s6_soi")?.value || "").trim(),
         jamming: Boolean(document.getElementById("s6_jam")?.checked)
       };
@@ -1198,10 +1363,39 @@
       } else {
         tocData.status_summary = { ...(tocData.status_summary || {}), [code]: payload };
         localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
+        renderEwBanner();
         renderToc();
       }
       closeModal("tocDeptModal");
       showToast(`${code} 掛表已同步`);
+    }
+
+    function addEventLog() {
+      const dept = document.getElementById("logDeptSelect").value;
+      const input = document.getElementById("logInput");
+      const text = input.value.trim();
+      if (!text) return showToast("請輸入戰情記事");
+      const id = "log_" + Date.now();
+      const payload = { time: Date.now(), dept, text };
+      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/event_logs/${id}`).set(payload);
+      else {
+        tocData.event_logs = { ...(tocData.event_logs || {}), [id]: payload };
+        localStorage.setItem(tocFallbackKey(), JSON.stringify(tocData));
+        renderToc();
+      }
+      input.value = "";
+      showToast("已記入戰情記事簿");
+    }
+
+    function deleteEventLog(id) {
+      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/event_logs/${id}`).remove();
+      else { delete tocData.event_logs[id]; renderToc(); }
+    }
+
+    function clearEventLogs() {
+      if (!confirm("確定清空本頻道所有戰情記事？")) return;
+      if (isFirebaseReady && isDbConnected) db.ref(`rooms/${currentRoom}/toc/event_logs`).remove();
+      else { tocData.event_logs = {}; renderToc(); }
     }
 
     function renderToc() {
@@ -1229,6 +1423,18 @@
             <div class="toc-card-time">${isAuto ? "🔄 F2T2EA 連動" : timeStr}${item.note ? " · " + item.note : ""}</div>
           </button>`;
       }).join("");
+
+      const logObj = tocData.event_logs || {};
+      const logKeys = Object.keys(logObj).sort((a, b) => (logObj[b].time || 0) - (logObj[a].time || 0));
+      document.getElementById("eventLogList").innerHTML = logKeys.length
+        ? logKeys.slice(0, 30).map(k => {
+            const l = logObj[k];
+            return `<div class="log-row">
+              <div><span class="log-time">[${formatTime(l.time || Date.now())}] ${l.dept || "主控"}</span> — ${l.text || ""}</div>
+              <button type="button" class="sm danger" onclick="deleteEventLog('${k}')">刪</button>
+            </div>`;
+          }).join("")
+        : `<div class="note-hint">尚無戰情記事，可用於記錄敵俘、油料異常或交接班重點。</div>`;
 
       const syncObj = tocData.sync_timeline || {};
       const syncKeys = Object.keys(syncObj).sort((a, b) => (syncObj[a].createdAt || 0) - (syncObj[b].createdAt || 0));
@@ -1610,16 +1816,10 @@
       const topScore = entries[0]?.[1] || 0;
       const confidence = topScore === 0 ? 20 : Math.min(90, 35 + topScore * 15);
       return {
-        source: "rule",
-        modelGuess: "待確認",
-        candidates: ["待確認"],
-        threatHint: inferThreatHint(topEquipment),
-        suggestedEquipment: topEquipment,
-        confidence,
-        features: selectedKeys,
-        envHint: envHint || "未分析影像",
-        aiSummary: "",
-        verifiedByHuman: document.getElementById("recVerifiedCheck").checked
+        source: "rule", modelGuess: "待確認", candidates: ["待確認"],
+        threatHint: inferThreatHint(topEquipment), suggestedEquipment: topEquipment,
+        confidence, features: selectedKeys, envHint: envHint || "未分析影像",
+        aiSummary: "", verifiedByHuman: document.getElementById("recVerifiedCheck").checked
       };
     }
 
@@ -1704,15 +1904,10 @@
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
-            model: modelName,
-            store: false,
-            input: [
-              { type: "text", text: promptText },
-              { type: "image", data: match[2], mime_type: match[1] }
-            ]
+            model: modelName, store: false,
+            input: [{ type: "text", text: promptText }, { type: "image", data: match[2], mime_type: match[1] }]
           })
         });
-
         const rawText = await res.text();
         let data = {};
         try { data = JSON.parse(rawText); } catch { data = { raw: rawText }; }
@@ -1733,17 +1928,9 @@
         const envHint = await analyzeImageQuick(firstImg.data);
 
         tempRecognition = {
-          source: "gemini",
-          model: modelName,
-          modelGuess,
-          candidates,
-          threatHint,
-          suggestedEquipment,
-          confidence,
-          features: getSelectedFeatureKeys(),
-          envHint,
-          aiSummary: text,
-          verifiedByHuman: document.getElementById("recVerifiedCheck").checked
+          source: "gemini", model: modelName, modelGuess, candidates, threatHint,
+          suggestedEquipment, confidence, features: getSelectedFeatureKeys(),
+          envHint, aiSummary: text, verifiedByHuman: document.getElementById("recVerifiedCheck").checked
         };
         renderRecResult();
         showToast(`辨識完成：${modelGuess}`);
@@ -1864,15 +2051,10 @@
     }
 
     function openTargetModal(id = null) {
-      tempMedia = [];
-      tempRecognition = null;
-      tempIntersection = null;
+      tempMedia = []; tempRecognition = null; tempIntersection = null;
       document.getElementById("editTargetId").value = id || "";
-      document.getElementById("opAzA").value = "";
-      document.getElementById("opAzB").value = "";
-      document.getElementById("opBaseline").value = "1000";
+      document.getElementById("opAzA").value = ""; document.getElementById("opAzB").value = ""; document.getElementById("opBaseline").value = "1000";
       document.getElementById("intersectionResult").textContent = "以 OP-A 為原點、OP-B 在正東基線處估算；交會角過小會標註精度警示。";
-
       if (id) {
         const t = targets.find(x => x.id === id);
         document.getElementById("targetModalTitle").textContent = "編輯目標";
@@ -1897,14 +2079,11 @@
         document.getElementById("tCallsign").value = `TGT-${String(targets.length + 1).padStart(2, "0")}`;
         document.getElementById("tPriority").value = "中";
         document.getElementById("tEquipment").value = "主戰車 (MBT)";
-        document.getElementById("tCoords").value = "";
-        document.getElementById("tNotes").value = "";
+        document.getElementById("tCoords").value = ""; document.getElementById("tNotes").value = "";
         renderRecFeatureGrid([]);
         document.getElementById("recVerifiedCheck").checked = false;
       }
-      renderRecResult();
-      renderModalMedia();
-      openModal("targetModal");
+      renderRecResult(); renderModalMedia(); openModal("targetModal");
     }
 
     function saveTarget() {
@@ -1912,20 +2091,16 @@
       const callsign = document.getElementById("tCallsign").value.trim();
       if (!callsign) return alert("請輸入目標代號");
       const fields = {
-        callsign,
-        priority: document.getElementById("tPriority").value,
+        callsign, priority: document.getElementById("tPriority").value,
         equipment: document.getElementById("tEquipment").value,
         coords: document.getElementById("tCoords").value.trim(),
         notes: document.getElementById("tNotes").value.trim(),
         media: tempMedia.filter(m => m.type === "image"),
-        recognition: tempRecognition || null,
-        intersection: tempIntersection || null,
-        needsReshoot: false,
-        rejectReason: ""
+        recognition: tempRecognition || null, intersection: tempIntersection || null,
+        needsReshoot: false, rejectReason: ""
       };
-      if (id) {
-        updateTargetFields(Number(id), fields);
-      } else {
+      if (id) updateTargetFields(Number(id), fields);
+      else {
         const now = Date.now();
         saveOneTarget({ id: now, ...fields, stageIndex: 0, history: [{ stageIndex: 0, time: now }], weapon: "", ammo: 0, fireMethod: "", fsccNotes: "", bda: "待確認", corrections: [] });
       }
@@ -1954,14 +2129,10 @@
         const cls = t.recognition.verifiedByHuman ? "" : "unverified";
         const tag = t.recognition.verifiedByHuman ? "✅ 已人工複核" : "⚠️ 尚未人工複核（已鎖定指派）";
         warnBox.innerHTML = `<div class="rec-box ${cls}"><strong>${tag}</strong>\n候選 Top 2：${candText}\n<div class="threat-line">威脅提示：${threat}</div></div>`;
-      } else {
-        warnBox.innerHTML = "";
-      }
-
+      } else warnBox.innerHTML = "";
       document.getElementById("fsccVerifyCheck").checked = Boolean(t.recognition?.verifiedByHuman);
       document.getElementById("fsccRejectReason").value = t.rejectReason || "";
       refreshFsccLockState();
-
       document.getElementById("fsccMediaArea").innerHTML = (t.media && t.media.length)
         ? `<div class="media-strip">${t.media.map(m => `<img class="media-thumb" src="${m.data}" onclick="previewMedia(${t.id}, '${m.id}')" />`).join("")}</div>`
         : `<div class="note-hint">尚無前線回傳照片</div>`;
@@ -1991,9 +2162,7 @@
       const nextRec = t?.recognition ? { ...t.recognition, verifiedByHuman: verified } : null;
       const selVal = document.getElementById("fsccWeapon").value;
       updateTargetFields(id, {
-        recognition: nextRec,
-        needsReshoot: false,
-        rejectReason: "",
+        recognition: nextRec, needsReshoot: false, rejectReason: "",
         weapon: (selVal === "custom" ? document.getElementById("fsccCustomWeapon").value.trim() : selVal) || "未指定",
         ammo: Number(document.getElementById("fsccAmmo").value) || 0,
         fireMethod: document.getElementById("fsccMethod").value,
@@ -2008,10 +2177,7 @@
       const nextIdx = t.stageIndex + 1;
       const newHist = [...(t.history || []), { stageIndex: nextIdx, time: Date.now() }];
       updateTargetFields(id, { stageIndex: nextIdx, history: newHist });
-      if (nextIdx === STAGES.length - 1) {
-        pruneClosedTargets();
-        render();
-      }
+      if (nextIdx === STAGES.length - 1) { pruneClosedTargets(); render(); }
       if (nextIdx === 3 && !t.weapon) setTimeout(() => openFsccModal(id), 150);
     }
 
@@ -2038,10 +2204,8 @@
       const endTs = isClosed ? (hist[hist.length - 1]?.time || now) : now;
       const totalDur = formatDuration(endTs - startTs);
       const priClass = t.priority === "高" ? "badge-high" : t.priority === "低" ? "badge-low" : "badge-med";
-      const model = t.recognition?.modelGuess && t.recognition.modelGuess !== "待確認"
-        ? t.recognition.modelGuess : (t.equipment || "未分類");
-      const verifyBadge = t.recognition && !t.recognition.verifiedByHuman
-        ? `<span class="badge" style="color:#fcd34d;border-color:#f59e0b;">待複核</span>` : "";
+      const model = t.recognition?.modelGuess && t.recognition.modelGuess !== "待確認" ? t.recognition.modelGuess : (t.equipment || "未分類");
+      const verifyBadge = t.recognition && !t.recognition.verifiedByHuman ? `<span class="badge" style="color:#fcd34d;border-color:#f59e0b;">待複核</span>` : "";
       const reshootBadge = t.needsReshoot ? `<span class="badge badge-reshoot">重拍</span>` : "";
       const foBadge = getFoBadgeHtml(t);
       const unsyncedBadge = pendingIds.has(t.id) ? `<span class="badge" style="color:#fcd34d;border-color:#f59e0b;">未同步</span>` : "";
@@ -2055,12 +2219,13 @@
         </div>
         <div class="board-card-sub"><strong>${model}</strong>${t.weapon ? ` · ${t.weapon} (${t.ammo}發)` : ""}${t.stageIndex >= 5 ? ` · BDA:${t.bda || "待確認"}` : ""}</div>
         <div class="board-card-meta">${t.coords || "無座標"} · 耗時 ${durHtml}</div>
-        ${lastCorr ? `<div class="board-card-meta" style="color:#7dd3fc;">FO：${lastCorr.dir} ${lastCorr.offset || ""}</div>` : ""}
+        ${lastCorr ? `<div class="board-card-meta" style="color:#7dd3fc;">FO：${lastCorr.dir}</div>` : ""}
         ${t.needsReshoot ? `<div class="board-card-meta" style="color:#fca5a5;">退回：${t.rejectReason || "需重拍"}</div>` : ""}
         <div class="board-card-actions">
           <button class="sm primary" ${t.stageIndex >= STAGES.length - 1 ? "disabled" : ""} onclick="advanceStage(${t.id})">${t.stageIndex < STAGES.length - 1 ? "→ " + STAGES[t.stageIndex + 1].key : "已結案"}</button>
           <button class="sm warning" onclick="openFsccModal(${t.id})">火協</button>
           <button class="sm info" onclick="openFoModal(${t.id})">FO</button>
+          <button class="sm" onclick="copyCffText(${t.id})">話術</button>
           <button class="sm" onclick="openTargetModal(${t.id})">編輯</button>
           <button class="sm danger" onclick="deleteTarget(${t.id})">刪除</button>
         </div>
@@ -2095,8 +2260,7 @@
           const colTargets = filtered.filter(t => col.stages.includes(t.stageIndex || 0));
           return `<div class="board-col">
             <div class="board-col-header" style="--col-color:${col.color};">
-              <span>${col.title}</span>
-              <span class="badge">${colTargets.length}</span>
+              <span>${col.title}</span><span class="badge">${colTargets.length}</span>
             </div>
             <div class="board-col-cards">
               ${colTargets.length ? colTargets.map(t => renderBoardCard(t, col.color, now, pendingIds)).join("") : `<div class="note-hint" style="text-align:center;padding:18px 6px;">無目標</div>`}
@@ -2117,8 +2281,7 @@
         const steps = STAGES.map((s, i) => `<div class="stage-step ${i < t.stageIndex ? "done" : i === t.stageIndex ? "active" : ""}">${s.key}</div>`).join("");
         const tl = hist.map((h, i) => `<div class="timeline-row"><span>${STAGES[h.stageIndex].name}</span><span>${formatTime(h.time)}${i > 0 ? " (+" + formatDuration(h.time - hist[i-1].time) + ")" : " (起算)"}</span></div>`).join("");
         const media = (t.media && t.media.length) ? `<div class="media-strip">${t.media.map(m => `<img class="media-thumb" src="${m.data}" onclick="previewMedia(${t.id}, '${m.id}')" />`).join("")}</div>` : "";
-        const modelBadge = t.recognition?.modelGuess && t.recognition.modelGuess !== "待確認"
-          ? `<span class="badge badge-model">${t.recognition.modelGuess}</span>` : "";
+        const modelBadge = t.recognition?.modelGuess && t.recognition.modelGuess !== "待確認" ? `<span class="badge badge-model">${t.recognition.modelGuess}</span>` : "";
         const reshootBadge = t.needsReshoot ? `<span class="badge badge-reshoot">退回重拍</span>` : "";
         const foBadge = getFoBadgeHtml(t);
         const reshootBox = t.needsReshoot ? `<div class="reshoot-box">🔁 <strong>火協退回重拍：</strong>${t.rejectReason || "需重新拍攝"}</div>` : "";
@@ -2128,7 +2291,7 @@
         const fscc = t.weapon ? `<div class="fscc-box"><div class="title">🎯 火協已指派：${t.weapon}（${t.ammo} 發）</div><div>射擊：${t.fireMethod || "—"} ${t.fsccNotes ? "｜ " + t.fsccNotes : ""}</div></div>` : "";
         const corr = t.corrections || [];
         const foBox = corr.length
-          ? `<div class="fo-box"><div class="title">📡 觀測官修正紀錄（${corr.length} 次）</div>${corr.slice().reverse().map(c => `<div class="fo-item">[${formatTime(c.time)}] ${c.dir} ${c.offset || ""}｜追加 ${c.addedAmmo || 0} 發｜${c.notes || "無備註"}</div>`).join("")}</div>`
+          ? `<div class="fo-box"><div class="title">📡 觀測官修正紀錄（${corr.length} 次）</div>${corr.slice().reverse().map(c => `<div class="fo-item">[${formatTime(c.time)}] ${c.dir}｜追加 ${c.addedAmmo || 0} 發｜${c.notes || "無備註"}</div>`).join("")}</div>`
           : "";
         const bda = t.stageIndex >= 5 ? `<div class="form-group" style="margin-bottom:8px;"><label>戰果評估 (BDA)</label><select onchange="updateTargetFields(${t.id}, {bda: this.value})">${BDA_OPTIONS.map(o => `<option ${t.bda === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>` : "";
         const unsyncedBadge = pendingIds.has(t.id) ? `<span class="badge" style="color:#fcd34d;border-color:#f59e0b;">尚未同步</span>` : "";
@@ -2148,6 +2311,7 @@
             <button class="primary grow" ${t.stageIndex >= STAGES.length - 1 ? "disabled" : ""} onclick="advanceStage(${t.id})">${t.stageIndex < STAGES.length - 1 ? "推進 → " + STAGES[t.stageIndex + 1].key : "已結案"}</button>
             <button class="warning" onclick="openFsccModal(${t.id})">火協</button>
             <button class="info" onclick="openFoModal(${t.id})">FO 修正</button>
+            <button class="sm" onclick="copyCffText(${t.id})">複製話術</button>
             <button class="sm" onclick="openTargetModal(${t.id})">編輯</button>
             <button class="sm danger" onclick="deleteTarget(${t.id})">刪除</button>
           </div>
@@ -2175,14 +2339,22 @@
     }
 
     function exportAAR() {
-      if (!targets.length) return showToast("無資料可匯出");
-      const lines = targets.map(t => {
+      const targetLines = targets.map(t => {
         const corr = t.corrections || [];
-        const lastFo = corr.length ? `FO:${corr.length}次(${corr[corr.length - 1].dir} ${corr[corr.length - 1].offset || ""})` : "FO:無";
+        const lastFo = corr.length ? `FO:${corr.length}次(${corr[corr.length - 1].dir})` : "FO:無";
         return `[${t.callsign}] ${t.equipment}（${(t.recognition?.candidates || [t.recognition?.modelGuess || "無型號"]).join("/")}）| ${STAGES[t.stageIndex].name} | 座標:${t.coords || "無"} | 複核:${t.recognition?.verifiedByHuman ? "是" : "否"} | 武器:${t.weapon || "未指派"}(${t.ammo || 0}發) | ${lastFo} | BDA:${t.bda || "待確認"}`;
       }).join("\n");
-      navigator.clipboard.writeText(`=== F2T2EA 戰報 [${currentRoom}] ===\n${lines}`).then(() => showToast("已複製戰報")).catch(() => alert(lines));
+
+      const logObj = tocData.event_logs || {};
+      const logLines = Object.keys(logObj)
+        .sort((a, b) => (logObj[a].time || 0) - (logObj[b].time || 0))
+        .map(k => `[${formatTime(logObj[k].time || Date.now())}] ${logObj[k].dept || "主控"}：${logObj[k].text || ""}`)
+        .join("\n");
+
+      const report = `=== F2T2EA 戰報 [${currentRoom}] ===\n${targetLines || "無目標"}\n\n=== 戰情記事簿 ===\n${logLines || "無記事"}`;
+      navigator.clipboard.writeText(report).then(() => showToast("已複製戰報與記事")).catch(() => alert(report));
     }
+
     function exportJSON() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify({ targets, toc: tocData }, null, 2)], { type: "application/json" }));
